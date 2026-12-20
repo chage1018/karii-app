@@ -7,17 +7,17 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="席決めアプリ">
-    <title>席決めアプリ - スマホ席決め＆連続くじ引き</title>
+    <meta name="apple-mobile-web-app-title" content="席ガチャアプリ">
+    <title>席ガチャアプリ - スマホ席決め＆連続くじ引き</title>
 
     <!-- 公開・LINE/SNSシェア用メタタグ（OGP / アイコン） -->
     <meta name="description" content="氏名入力なし！人数を決めるだけでスマホを回して引ける連続くじ引き＆対面ロングテーブル一斉席替えアプリ。1/20で黄金のボールが出現！">
-    <meta property="og:title" content="席決めアプリ - スマホ席決め＆連続くじ引き">
+    <meta property="og:title" content="席ガチャアプリ - スマホ席決め＆連続くじ引き">
     <meta property="og:description" content="人数を入れるだけで即スタート！スマホ回し引き・1/20黄金ボール・スマート席替え・タイマー付き。">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="席決めアプリ">
+    <meta property="og:site_name" content="席ガチャアプリ">
     <meta name="twitter:card" content="summary">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFE066'/%3E%3Cstop offset='100%25' stop-color='%23F59E0B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230E121E'/%3E%3Crect x='10' y='10' width='44' height='44' rx='12' fill='url(%23g)'/%3E%3Ccircle cx='23' cy='23' r='4.2' fill='%231A1103'/%3E%3Ccircle cx='41' cy='23' r='4.2' fill='%231A1103'/%3E%3Ccircle cx='32' cy='32' r='4.2' fill='%231A1103'/%3E%3Ccircle cx='23' cy='41' r='4.2' fill='%231A1103'/%3E%3Ccircle cx='41' cy='41' r='4.2' fill='%231A1103'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFE066'/%3E%3Cstop offset='100%25' stop-color='%23F59E0B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230E121E'/%3E%3Cpath d='M16 24h24v26a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V24z' fill='url(%23bg)' stroke='%23FFFDF7' stroke-width='3'/%3E%3Cpath d='M40 28h6a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5h-6' fill='none' stroke='%23FFFDF7' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M14 24c0-6 5-9 10-8 2-4 8-4 10 0 5-1 9 2 9 8H14z' fill='%23FFFDF7'/%3E%3C/svg%3E">
 
     <!-- Google Fonts: ポップ・丸ゴシック・レトロ看板・極太キレ・数字用フォント -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -392,6 +392,19 @@
             100% { transform: translate(4px, 2px) rotate(6deg) scale(1.04); }
         }
 
+        /* 1/20 黄金のボール抽選中の溜め＆輝き演出（ボール表示のみを強調） */
+        .capsule-golden-charge {
+            animation: goldenChargeRattle 0.12s ease-in-out infinite;
+            filter: drop-shadow(0 0 34px rgba(255, 220, 40, 0.98)) !important;
+        }
+        @keyframes goldenChargeRattle {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1.12); }
+            25% { transform: translate(-7px, 3px) rotate(-10deg) scale(1.17); }
+            50% { transform: translate(7px, -4px) rotate(10deg) scale(1.20); }
+            75% { transform: translate(-6px, -3px) rotate(-8deg) scale(1.16); }
+            100% { transform: translate(5px, 3px) rotate(8deg) scale(1.14); }
+        }
+
         .capsule-opened .capsule-top {
             transform: translate(-22px, -44px) rotate(-28deg);
             opacity: 0;
@@ -556,42 +569,18 @@
             padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
         }
 
-        /* ==================== 1/20 黄金のボール専用カットイン演出 ==================== */
-        .golden-cutin-overlay {
-            background:
-                radial-gradient(circle at 50% 45%, rgba(255, 224, 102, 0.28), rgba(9, 12, 20, 0.96) 66%);
-        }
-        .golden-cutin-ring {
-            position: relative;
-            width: 148px;
-            height: 148px;
-            border-radius: 9999px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: radial-gradient(circle at 35% 30%, #FFFFE0 0%, #FFE14D 45%, #B87300 100%);
-            border: 4px solid #FFFBEB;
-            box-shadow: 0 0 42px rgba(255, 215, 0, 0.92), inset 0 0 24px rgba(255, 255, 255, 0.65);
-            animation: goldenOrbPulse 0.65s ease-in-out infinite alternate;
-        }
-        .golden-cutin-ring::before {
-            content: '';
-            position: absolute;
-            inset: -18px;
-            border-radius: 9999px;
-            border: 3px dashed rgba(255, 235, 130, 0.85);
-            animation: spinHalo 2.6s linear infinite;
-        }
-        @keyframes goldenOrbPulse {
-            0% { transform: scale(0.94) rotate(-4deg); }
-            100% { transform: scale(1.08) rotate(4deg); }
-        }
-        .golden-cutin-banner {
-            animation: goldenBannerPop 0.45s cubic-bezier(0.22, 1.4, 0.36, 1) both;
-        }
-        @keyframes goldenBannerPop {
-            0% { transform: scale(0.65) translateY(16px); opacity: 0; }
-            100% { transform: scale(1) translateY(0); opacity: 1; }
+        /* 画面高さがコンパクトなスマホでもチケット全体＆ラッキーパーソンが収まるよう微調整 */
+        @media (max-height: 720px) {
+            #ticketBigSeatNum {
+                font-size: 50px !important;
+            }
+            #ticketSeatSuffix {
+                font-size: 1.35rem !important;
+            }
+            #lotteryTicketOuterFrame {
+                padding-top: 0.65rem !important;
+                padding-bottom: 0.65rem !important;
+            }
         }
     </style>
 </head>
@@ -605,14 +594,14 @@
         <!-- ==================== 上部ヘッダー ==================== -->
         <header class="shrink-0 px-3.5 top-header-safe pb-2 bg-[#101422]/95 backdrop-blur-xl border-b border-white/10 z-30">
             <div class="flex items-center justify-between gap-2">
-                <!-- ロゴ・タイトル（アイコンタップでプチ運試しダイス遊び） -->
+                <!-- ロゴ・タイトル（アイコンタップでプチ運試し遊び） -->
                 <div class="flex items-center gap-2.5 min-w-0">
-                    <button onclick="playMiniHeaderDice()" id="headerBrandBadge" aria-label="プチ運試しダイス" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-300 via-craft-amber to-amber-600 text-slate-950 flex items-center justify-center text-xl font-black shadow-md shrink-0 tap-pop">
-                        🎲
+                    <button onclick="playMiniHeaderDice()" id="headerBrandBadge" aria-label="プチ運試しビール" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-300 via-craft-amber to-amber-600 text-slate-950 flex items-center justify-center text-xl font-black shadow-md shrink-0 tap-pop">
+                        🍺
                     </button>
                     <div class="min-w-0">
                         <h1 id="headerBrandTitle" class="font-display text-base text-craft-cream truncate leading-tight">
-                            席決めアプリ
+                            席ガチャアプリ
                         </h1>
                         <p id="headerBrandSub" class="text-xs font-bold text-amber-200/90 tracking-wide truncate">
                             ♨️ 🐸
@@ -645,45 +634,57 @@
             <!-- =====================================================================
                  TAB 1: 🎰 くじ引き（席次非表示・ワンタップ連続くじ引き・1/20黄金のボール）
                  ===================================================================== -->
-            <section id="pane-lottery" class="flex-1 flex flex-col justify-between gap-2.5 min-h-full">
+            <section id="pane-lottery" class="flex-1 flex flex-col justify-between gap-2 min-h-full">
 
-                <!-- 上部バー：参加人数ステッパー ＆ 大型「残り人数」表示 ＆ リセット -->
-                <div class="craft-panel rounded-2xl px-2.5 py-2.5 flex items-center justify-between gap-1.5">
-                    <div class="flex items-center gap-1">
-                        <button onclick="changeHeadcountBy(-1)" aria-label="人数を1人減らす" class="w-9 h-10 rounded-xl bg-white/10 border border-white/15 font-num text-xl font-bold text-craft-cream flex items-center justify-center tap-pop">
-                            －
-                        </button>
-                        <div class="px-1.5 text-center min-w-[70px]">
-                            <div class="text-xs font-black text-slate-200 leading-none">参加人数</div>
-                            <div class="font-num text-2xl font-bold text-craft-amber leading-none mt-1">
-                                <span id="lotteryHeadcountNum">8</span><span class="text-sm font-body font-black text-craft-cream ml-0.5">人</span>
+                <!-- 上部バー：参加人数ステッパー（±1・±10）＆ 大型「残り人数」表示 ＆ リセット -->
+                <div class="craft-panel rounded-2xl px-2.5 py-2 space-y-1.5">
+                    <div class="flex items-center justify-between gap-1.5">
+                        <div class="flex items-center gap-1">
+                            <button onclick="changeHeadcountBy(-1)" aria-label="人数を1人減らす" class="w-9 h-10 rounded-xl bg-white/10 border border-white/15 font-num text-xl font-bold text-craft-cream flex items-center justify-center tap-pop">
+                                －
+                            </button>
+                            <div class="px-1.5 text-center min-w-[70px]">
+                                <div class="text-xs font-black text-slate-200 leading-none">参加人数</div>
+                                <div class="font-num text-2xl font-bold text-craft-amber leading-none mt-1">
+                                    <span id="lotteryHeadcountNum">8</span><span class="text-sm font-body font-black text-craft-cream ml-0.5">人</span>
+                                </div>
                             </div>
+                            <button onclick="changeHeadcountBy(1)" aria-label="人数を1人増やす" class="w-9 h-10 rounded-xl bg-white/10 border border-white/15 font-num text-xl font-bold text-craft-cream flex items-center justify-center tap-pop">
+                                ＋
+                            </button>
                         </div>
-                        <button onclick="changeHeadcountBy(1)" aria-label="人数を1人増やす" class="w-9 h-10 rounded-xl bg-white/10 border border-white/15 font-num text-xl font-bold text-craft-cream flex items-center justify-center tap-pop">
-                            ＋
-                        </button>
+
+                        <div class="flex items-center gap-1.5">
+                            <div id="lotteryRemainBadge" class="px-2.5 py-1.5 rounded-xl bg-craft-amber/15 border border-craft-amber/40 text-center min-w-[84px]">
+                                <div class="text-xs font-black text-amber-200 leading-none">残り人数</div>
+                                <div class="font-num text-2xl font-bold text-craft-amber leading-none mt-1">
+                                    <span id="lotteryRemainNum">8</span><span class="text-sm font-body font-black text-amber-100 ml-0.5">人</span><span id="lotteryTotalSub" class="text-xs font-num font-bold text-amber-200/75 ml-0.5">/8</span>
+                                </div>
+                            </div>
+                            <button onclick="resetContinuousLottery(true)" aria-label="くじ箱をリセット" class="h-11 px-2.5 rounded-xl bg-white/10 border border-white/15 text-xs font-black text-slate-200 flex flex-col items-center justify-center leading-tight tap-pop">
+                                <span class="text-sm leading-none">🔄</span>
+                                <span class="mt-0.5">リセット</span>
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="flex items-center gap-1.5">
-                        <div id="lotteryRemainBadge" class="px-2.5 py-1.5 rounded-xl bg-craft-amber/15 border border-craft-amber/40 text-center min-w-[84px]">
-                            <div class="text-xs font-black text-amber-200 leading-none">残り人数</div>
-                            <div class="font-num text-2xl font-bold text-craft-amber leading-none mt-1">
-                                <span id="lotteryRemainNum">8</span><span class="text-sm font-body font-black text-amber-100 ml-0.5">人</span><span id="lotteryTotalSub" class="text-xs font-num font-bold text-amber-200/75 ml-0.5">/8</span>
-                            </div>
-                        </div>
-                        <button onclick="resetContinuousLottery(true)" aria-label="くじ箱をリセット" class="h-11 px-2.5 rounded-xl bg-white/10 border border-white/15 text-xs font-black text-slate-200 flex flex-col items-center justify-center leading-tight tap-pop">
-                            <span class="text-sm leading-none">🔄</span>
-                            <span class="mt-0.5">リセット</span>
+                    <!-- ±10人 クイック増減ボタン -->
+                    <div class="grid grid-cols-2 gap-1.5 pt-1.5 border-t border-white/10">
+                        <button onclick="changeHeadcountBy(-10)" aria-label="参加人数を10人減らす" class="h-9 rounded-xl bg-white/10 border border-white/15 font-num text-sm font-bold text-slate-200 flex items-center justify-center gap-1 tap-pop">
+                            <span>－10人</span>
+                        </button>
+                        <button onclick="changeHeadcountBy(10)" aria-label="参加人数を10人増やす" class="h-9 rounded-xl bg-craft-amber/25 border border-craft-amber/60 font-num text-sm font-bold text-craft-amber flex items-center justify-center gap-1 shadow-sm tap-pop">
+                            <span>＋10人</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- 中央ステージ：カプセル待機/開封ビュー または 席番チケット単体ビュー（席次表は非表示） -->
-                <div class="craft-panel rounded-3xl px-4 py-3.5 flex-1 flex flex-col items-center justify-center relative overflow-hidden">
+                <!-- 中央ステージ：カプセル待機/開封ビュー または 席番チケット単体ビュー（席次表は非表示・見切れ防止） -->
+                <div class="craft-panel rounded-3xl px-3 py-2.5 flex-1 flex flex-col items-center justify-center relative shrink-0">
 
                     <!-- ① カプセル待機 ＆ 開封アニメーション画面 -->
                     <div id="lotteryCapsuleView" class="w-full flex flex-col items-center justify-center text-center space-y-2.5">
-                        <div id="lotteryStandbyPill" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-craft-mint/15 border border-craft-mint/40 text-craft-mint text-sm font-black">
+                        <div id="lotteryStandbyPill" class="lottery-standby-extra inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-craft-mint/15 border border-craft-mint/40 text-craft-mint text-sm font-black">
                             全 8 席 シャッフル準備OK！
                         </div>
 
@@ -703,95 +704,97 @@
                         </div>
 
                         <!-- 願掛け遊び：引く前にくじ箱をシャカシャカ混ぜるミニボタン -->
-                        <button onclick="shakeGachaBoxPlayfully()" id="shakeBoxMiniBtn" class="px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-black text-amber-200 inline-flex items-center gap-1.5 tap-pop">
-                            <span>🎲</span>
+                        <button onclick="shakeGachaBoxPlayfully()" id="shakeBoxMiniBtn" class="lottery-standby-extra px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-black text-amber-200 inline-flex items-center gap-1.5 tap-pop">
+                            <span>🍺</span>
                             <span>くじ箱をシャカシャカ混ぜる</span>
                         </button>
 
-                        <p id="lotteryStandbyHint" class="text-sm font-bold text-slate-200">
+                        <p id="lotteryStandbyHint" class="lottery-standby-extra text-sm font-bold text-slate-200">
                             ボールまたは下のボタンをタップしてスタート！
                         </p>
-                        <p class="text-xs font-bold text-amber-300/90">
+                        <p class="lottery-standby-extra text-xs font-bold text-amber-300/90">
                             ♨️ 1/20 で名泉級レア「黄金のボール」が出現！
                         </p>
                     </div>
 
                     <!-- ② 抽選結果チケット表示画面（座席マップや席次は出さず、引いた番号だけ特大表示） -->
-                    <div id="lotteryResultView" class="hidden w-full flex flex-col items-center justify-center text-center space-y-2">
+                    <div id="lotteryResultView" class="hidden w-full flex flex-col items-center justify-center text-center space-y-1.5">
                         <!-- 何人目バッジ ＆ 残り人数バッジ ＆ 完了ステータス -->
-                        <div class="flex items-center justify-center gap-2 flex-wrap">
-                            <span id="ticketOrderBadge" class="px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-sm font-black text-craft-cream">
+                        <div class="flex items-center justify-center gap-1.5 flex-wrap">
+                            <span id="ticketOrderBadge" class="px-3 py-0.5 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm font-black text-craft-cream">
                                 1人目 / 8人
                             </span>
-                            <span id="ticketRemainInlineBadge" class="px-3.5 py-1 rounded-full bg-craft-amber/20 border border-craft-amber/45 text-sm font-black text-amber-200">
+                            <span id="ticketRemainInlineBadge" class="px-3 py-0.5 rounded-full bg-craft-amber/20 border border-craft-amber/45 text-xs sm:text-sm font-black text-amber-200">
                                 残り 7人
                             </span>
-                            <span id="ticketAllDoneBadge" class="hidden px-3.5 py-1 rounded-full bg-craft-amber text-slate-950 text-sm font-black">
+                            <span id="ticketAllDoneBadge" class="hidden px-3 py-0.5 rounded-full bg-craft-amber text-slate-950 text-xs sm:text-sm font-black">
                                 🎉 全員分のくじ引き完了！
                             </span>
                         </div>
 
                         <!-- ネオン／黄金チケットカード（右上に幸運ハンコスタンプ＆着席プチアクション付き） -->
-                        <div id="lotteryTicketOuterFrame" class="relative w-full max-w-[332px] rounded-3xl p-4 border-2 transition-colors">
+                        <div id="lotteryTicketOuterFrame" class="relative w-full max-w-[360px] rounded-3xl px-3.5 py-3 border-2 transition-colors">
                             <!-- ポンッと押される幸運ハンコ風スタンプ -->
                             <div id="ticketLuckyStamp" class="lucky-stamp top-2.5 bg-amber-400/20 text-amber-200">
                                 特等席!
                             </div>
 
                             <!-- 黄金ボール当選時専用ヘッダー -->
-                            <div id="ticketGoldenBanner" class="hidden mb-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-200 text-slate-950 text-xs font-black shadow-md">
+                            <div id="ticketGoldenBanner" class="hidden mb-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-200 text-slate-950 text-xs font-black shadow-md">
                                 👑 激レア (1/20) 黄金のボール！！
                             </div>
 
-                            <div id="ticketTopCaption" class="font-num text-xs font-bold tracking-widest uppercase text-amber-200/90">
+                            <div id="ticketTopCaption" class="font-num text-[11px] font-bold tracking-widest uppercase text-amber-200/90">
                                 YOUR SEAT NUMBER
                             </div>
 
                             <!-- 特大席番号 -->
-                            <div class="my-1 flex items-baseline justify-center gap-1.5">
-                                <span id="ticketBigSeatNum" class="font-num text-[72px] font-bold leading-none text-white drop-shadow">
+                            <div class="my-0.5 flex items-baseline justify-center gap-1.5">
+                                <span id="ticketBigSeatNum" class="font-num text-[58px] min-[390px]:text-[64px] font-bold leading-none text-white drop-shadow">
                                     5
                                 </span>
-                                <span id="ticketSeatSuffix" class="font-display text-3xl text-amber-200">
+                                <span id="ticketSeatSuffix" class="font-display text-2xl text-amber-200">
                                     番席
                                 </span>
                             </div>
 
                             <!-- 着席時のひとこと遊び心バッジ -->
-                            <div id="ticketMiniAction" class="inline-block px-3 py-1 rounded-xl bg-black/30 border border-white/15 text-xs font-bold text-amber-100">
+                            <div id="ticketMiniAction" class="inline-block max-w-full px-2.5 py-1 rounded-xl bg-black/30 border border-white/15 text-xs font-bold text-amber-100 leading-snug break-words">
                                 ✌️ 着席したらお隣さんにピースで挨拶！
                             </div>
 
                             <!-- チケットミシン目 -->
-                            <div class="my-2.5 border-t-2 border-dashed border-white/25 relative"></div>
+                            <div class="my-2 border-t-2 border-dashed border-white/25 relative"></div>
 
-                            <!-- 参加者ラッキーパーソン -->
-                            <div id="ticketLuckyHeader" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-black text-amber-200 mb-1">
-                                <span>✦</span>
-                                <span>ラッキーパーソン</span>
-                                <span>✦</span>
+                            <!-- 参加者ラッキーパーソン（見切れ防止＆折り返し対応ボックス） -->
+                            <div class="rounded-2xl bg-black/25 border border-white/10 px-2.5 py-2 space-y-1">
+                                <div id="ticketLuckyHeader" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-black text-amber-200">
+                                    <span>✦</span>
+                                    <span>ラッキーパーソン</span>
+                                    <span>✦</span>
+                                </div>
+                                <p id="ticketLuckyPoint" class="text-[15px] font-black text-craft-cream leading-snug break-words whitespace-normal">
+                                    🟥 赤色の服を着ている
+                                </p>
                             </div>
-                            <p id="ticketLuckyPoint" class="text-base font-black text-craft-cream leading-snug">
-                                🟥 赤色の服を着ている
-                            </p>
                         </div>
                     </div>
                 </div>
 
                 <!-- 下部ワンタップ連続アクションドック -->
-                <div class="craft-panel rounded-3xl p-3 space-y-2">
-                    <button onclick="handlePrimaryLotteryAction()" id="lotteryPrimaryDrawBtn" class="btn-3d-mint w-full min-h-[56px] px-4 rounded-2xl flex items-center justify-center gap-2">
+                <div id="lotteryActionDock" class="craft-panel rounded-3xl p-2.5 space-y-1.5 shrink-0 transition-opacity duration-150">
+                    <button onclick="handlePrimaryLotteryAction()" id="lotteryPrimaryDrawBtn" class="btn-3d-mint w-full min-h-[52px] px-4 rounded-2xl flex items-center justify-center gap-2">
                         <span id="lotteryPrimaryBtnIcon" class="text-2xl leading-none">🎰</span>
                         <span id="lotteryPrimaryBtnText" class="font-display text-base">1人目のくじを引く！（全8人）</span>
                     </button>
 
                     <!-- サブアクション（引き直し ／ 番号を伏せて渡す） -->
                     <div id="lotterySubActionsRow" class="hidden grid grid-cols-2 gap-2 pt-0.5">
-                        <button onclick="redrawDifferentSeatForCurrentPerson()" id="lotteryRedrawSameBtn" class="min-h-[44px] px-2.5 rounded-xl bg-white/10 border border-white/15 text-xs font-black text-amber-200 flex items-center justify-center gap-1 tap-pop">
+                        <button onclick="redrawDifferentSeatForCurrentPerson()" id="lotteryRedrawSameBtn" class="min-h-[42px] px-2.5 rounded-xl bg-white/10 border border-white/15 text-xs font-black text-amber-200 flex items-center justify-center gap-1 tap-pop">
                             <span>🔀</span>
                             <span>箱に戻して引き直す</span>
                         </button>
-                        <button onclick="coverCurrentTicketCurtain()" id="lotteryCoverBtn" class="min-h-[44px] px-2.5 rounded-xl bg-white/10 border border-white/15 text-xs font-black text-slate-200 flex items-center justify-center gap-1 tap-pop">
+                        <button onclick="coverCurrentTicketCurtain()" id="lotteryCoverBtn" class="min-h-[42px] px-2.5 rounded-xl bg-white/10 border border-white/15 text-xs font-black text-slate-200 flex items-center justify-center gap-1 tap-pop">
                             <span>🙈</span>
                             <span>番号を伏せて渡す</span>
                         </button>
@@ -805,30 +808,42 @@
                  ===================================================================== -->
             <section id="pane-seats" class="hidden space-y-2.5 pb-2">
 
-                <!-- 上部コントロール：人数ステッパー ＆ ラウンド表示 ＆ 拡大発表ボタン -->
-                <div class="craft-panel rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5">
-                        <button onclick="changeHeadcountBy(-1)" aria-label="人数を1人減らす" class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 font-num text-xl font-bold text-craft-cream flex items-center justify-center tap-pop">
-                            －
-                        </button>
-                        <div class="px-1.5 text-center min-w-[78px]">
-                            <div class="text-xs font-black text-slate-200 leading-none">参加人数</div>
-                            <div class="font-num text-2xl font-bold text-craft-amber leading-none mt-1">
-                                <span id="seatsHeadcountNum">8</span><span class="text-sm font-body font-black text-craft-cream ml-0.5">人</span>
+                <!-- 上部コントロール：人数ステッパー（±1・±10）＆ ラウンド表示 ＆ 拡大発表ボタン -->
+                <div class="craft-panel rounded-2xl px-3 py-2.5 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="changeHeadcountBy(-1)" aria-label="人数を1人減らす" class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 font-num text-xl font-bold text-craft-cream flex items-center justify-center tap-pop">
+                                －
+                            </button>
+                            <div class="px-1.5 text-center min-w-[78px]">
+                                <div class="text-xs font-black text-slate-200 leading-none">参加人数</div>
+                                <div class="font-num text-2xl font-bold text-craft-amber leading-none mt-1">
+                                    <span id="seatsHeadcountNum">8</span><span class="text-sm font-body font-black text-craft-cream ml-0.5">人</span>
+                                </div>
                             </div>
+                            <button onclick="changeHeadcountBy(1)" aria-label="人数を1人増やす" class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 font-num text-xl font-bold text-craft-cream flex items-center justify-center tap-pop">
+                                ＋
+                            </button>
                         </div>
-                        <button onclick="changeHeadcountBy(1)" aria-label="人数を1人増やす" class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 font-num text-xl font-bold text-craft-cream flex items-center justify-center tap-pop">
-                            ＋
-                        </button>
+
+                        <div class="flex items-center gap-1.5">
+                            <span id="roundStatusPill" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-black text-amber-200">
+                                初期配置
+                            </span>
+                            <button onclick="openAnnounceBoardModal()" class="h-10 px-3 rounded-xl bg-craft-amber/20 border border-craft-amber/45 text-xs font-black text-craft-amber flex items-center gap-1 tap-pop">
+                                <span>📺</span>
+                                <span>拡大発表</span>
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="flex items-center gap-1.5">
-                        <span id="roundStatusPill" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-black text-amber-200">
-                            初期配置
-                        </span>
-                        <button onclick="openAnnounceBoardModal()" class="h-10 px-3 rounded-xl bg-craft-amber/20 border border-craft-amber/45 text-xs font-black text-craft-amber flex items-center gap-1 tap-pop">
-                            <span>📺</span>
-                            <span>拡大発表</span>
+                    <!-- ±10人 クイック増減ボタン -->
+                    <div class="grid grid-cols-2 gap-1.5 pt-1.5 border-t border-white/10">
+                        <button onclick="changeHeadcountBy(-10)" aria-label="参加人数を10人減らす" class="h-9 rounded-xl bg-white/10 border border-white/15 font-num text-sm font-bold text-slate-200 flex items-center justify-center gap-1 tap-pop">
+                            <span>－10人</span>
+                        </button>
+                        <button onclick="changeHeadcountBy(10)" aria-label="参加人数を10人増やす" class="h-9 rounded-xl bg-craft-amber/25 border border-craft-amber/60 font-num text-sm font-bold text-craft-amber flex items-center justify-center gap-1 shadow-sm tap-pop">
+                            <span>＋10人</span>
                         </button>
                     </div>
                 </div>
@@ -885,7 +900,7 @@
 
                     <div class="grid grid-cols-3 gap-1.5">
                         <button onclick="resetToFirstSeating()" class="min-h-[44px] px-2 rounded-xl bg-white/5 border border-white/15 text-xs font-black text-slate-200 flex items-center justify-center gap-1 tap-pop">
-                            <span>🎲</span>
+                            <span>🍺</span>
                             <span>初期配置へ</span>
                         </button>
                         <button onclick="undoPreviousSeating()" id="undoSeatingBtn" class="min-h-[44px] px-2 rounded-xl bg-white/5 border border-white/15 text-xs font-black text-slate-400 opacity-45 flex items-center justify-center gap-1 tap-pop" disabled>
@@ -1010,6 +1025,14 @@
                     <div class="flex items-center justify-between">
                         <h2 class="font-display text-base text-craft-cream">👥 参加人数クイック選択</h2>
                         <span id="settingsHeadcountBadge" class="px-3 py-1 rounded-lg bg-craft-amber/20 border border-craft-amber/40 font-num text-sm font-bold text-craft-amber">現在 8人</span>
+                    </div>
+
+                    <!-- ±10人・±1人 クイック増減バー -->
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button onclick="changeHeadcountBy(-10)" aria-label="参加人数を10人減らす" class="py-2.5 rounded-xl bg-white/10 border border-white/15 font-num text-sm font-bold text-slate-200 tap-pop">－10人</button>
+                        <button onclick="changeHeadcountBy(-1)" aria-label="参加人数を1人減らす" class="py-2.5 rounded-xl bg-white/10 border border-white/15 font-num text-sm font-bold text-slate-200 tap-pop">－1人</button>
+                        <button onclick="changeHeadcountBy(1)" aria-label="参加人数を1人増やす" class="py-2.5 rounded-xl bg-white/10 border border-white/15 font-num text-sm font-bold text-slate-200 tap-pop">＋1人</button>
+                        <button onclick="changeHeadcountBy(10)" aria-label="参加人数を10人増やす" class="py-2.5 rounded-xl bg-craft-amber/25 border border-craft-amber/60 font-num text-sm font-bold text-craft-amber tap-pop">＋10人</button>
                     </div>
 
                     <div id="headcountPresetsGrid" class="grid grid-cols-4 gap-1.5"></div>
@@ -1146,27 +1169,6 @@
             </p>
         </div>
 
-        <!-- ==================== オーバーレイ1b：1/20 黄金のボール専用カットイン ==================== -->
-        <div id="goldenBallCutinOverlay" class="hidden absolute inset-0 z-50 golden-cutin-overlay backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
-            <div class="golden-cutin-ring mb-5">
-                <span class="text-6xl drop-shadow">👑</span>
-            </div>
-            <div class="golden-cutin-banner space-y-2">
-                <div class="inline-block px-4 py-1 rounded-full bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-200 text-slate-950 text-xs font-black shadow-lg">
-                    1 / 20 超激レア出現！
-                </div>
-                <p class="font-num text-sm font-bold tracking-widest text-yellow-200 uppercase">
-                    GOLDEN BALL FEVER
-                </p>
-                <h2 class="font-display text-3xl text-yellow-200 glow-amber leading-snug">
-                    黄金のボール<br>キターーー！！
-                </h2>
-                <p class="text-sm font-bold text-amber-100/95">
-                    ♨️ 福カエル＆名泉級の奇跡！特別チケット開封中…
-                </p>
-            </div>
-        </div>
-
         <!-- ==================== オーバーレイ2：📺 拡大発表「席替え移動ボード」 ==================== -->
         <div id="announceBoardModal" class="hidden absolute inset-0 z-50 bg-[#0A0D16]/95 backdrop-blur-xl flex flex-col p-4 top-header-safe bottom-nav-safe">
             <div class="shrink-0 flex items-center justify-between pb-3 border-b border-white/15">
@@ -1242,8 +1244,9 @@
         // 定数・マスターデータ（デフォルトで飲食物に依存しない万能パーティ＋下呂市ちょい足し仕様）
         // =========================================================================
         const STORAGE_KEY = 'sekigae_craft_party_v6';
+        const MAX_HEADCOUNT = 100; // 大人数での±10人操作にも対応
         const GOLDEN_BALL_PROBABILITY = 1 / 20; // 20分の1（5%）で黄金のボール！
-        const HEADCOUNT_PRESETS = [4, 6, 8, 10, 12, 14, 16, 20];
+        const HEADCOUNT_PRESETS = [4, 6, 8, 10, 12, 16, 20, 30];
 
         // 連続くじ引き時に毎回切り替わる6色ネオンチケットテーマ
         const TICKET_NEON_THEMES = [
@@ -1307,7 +1310,7 @@
         ];
 
         // カプセル中央ラッチの遊び心アイコン＆シャカシャカ混ぜた時のひとこと
-        const CAPSULE_LATCH_ICONS = ['🐸', '♨️', '🎲', '✦', '🍀'];
+        const CAPSULE_LATCH_ICONS = ['🐸', '♨️', '🍺', '✦', '🍀'];
         const SHAKE_PLAYFUL_COMMENTS = [
             '♨️ いい湯（席）加減に混ざりました！いざ開封✨',
             '🐸 ケロケロ♪ 福カエル神席が上の方に来たかも…！？',
@@ -1344,7 +1347,7 @@
             '🐸 ゲロゲロ運試し：【大吉】福カエル神席を引き寄せる予感！',
             '♨️ 下呂名泉おみくじ：源泉かけ流し級のポカポカ好運気✨',
             '🦢 白鷺（しらさぎ）伝説サイン：思わぬ良席に導かれるかも！',
-            '🎲 プチ運試しダイス：【6】が出た！絶好調✨',
+            '🍺 プチ運試し：キンキンに冷えた最高の一杯級の大吉✨',
             '👑 豆知識：くじ引きは 1/20 の確率で黄金ボールが出ます！',
             '♨️ 湯けむり予報：今日は隣の人と会話が弾む一日！'
         ];
@@ -1512,7 +1515,7 @@
                 state = {
                     ...def,
                     ...parsed,
-                    headcount: Math.min(24, Math.max(2, Number(parsed.headcount) || 8)),
+                    headcount: Math.min(MAX_HEADCOUNT, Math.max(2, Number(parsed.headcount) || 8)),
                     extraBaggage: Math.min(6, Math.max(0, Number(parsed.extraBaggage) || 0)),
                     lottery: {
                         ...def.lottery,
@@ -1710,6 +1713,7 @@
         }
 
         function switchTab(tabName) {
+            if (isLotteryAnimating || isShuffleCutinRunning) return;
             if (!['lottery', 'seats', 'timer', 'settings'].includes(tabName)) return;
             playSoundEffect('tap');
             state.activeTab = tabName;
@@ -1756,7 +1760,7 @@
         // 参加人数・荷物置き空席の変更とスロット再編成
         // =========================================================================
         function rebuildSlotsForCount(newHeadcount, newExtraBaggage) {
-            state.headcount = Math.min(24, Math.max(2, newHeadcount));
+            state.headcount = Math.min(MAX_HEADCOUNT, Math.max(2, newHeadcount));
             state.extraBaggage = Math.min(6, Math.max(0, newExtraBaggage));
             state.roundCount = 0;
             state.pairHistory = {};
@@ -1778,23 +1782,29 @@
         }
 
         function changeHeadcountBy(delta) {
-            const target = Math.min(24, Math.max(2, state.headcount + delta));
+            if (isLotteryAnimating || isShuffleCutinRunning) return;
+            const target = Math.min(MAX_HEADCOUNT, Math.max(2, state.headcount + delta));
             if (target === state.headcount) {
-                showToast(delta > 0 ? '最大24人まで対応しています' : '最小2人から利用できます');
+                showToast(delta > 0 ? `最大${MAX_HEADCOUNT}人まで対応しています` : '最小2人から利用できます');
                 return;
             }
             playSoundEffect('tap');
             rebuildSlotsForCount(target, state.extraBaggage);
+            if (Math.abs(delta) >= 10) {
+                showToast(`👥 参加人数を ${target}人 に変更しました`);
+            }
         }
 
         function setExactHeadcount(count) {
-            const target = Math.min(24, Math.max(2, Number(count) || 8));
+            if (isLotteryAnimating || isShuffleCutinRunning) return;
+            const target = Math.min(MAX_HEADCOUNT, Math.max(2, Number(count) || 8));
             playSoundEffect('tap');
             rebuildSlotsForCount(target, state.extraBaggage);
             showToast(`👥 参加人数を ${target}人 に設定しました`);
         }
 
         function changeExtraBaggageBy(delta) {
+            if (isLotteryAnimating || isShuffleCutinRunning) return;
             const target = Math.min(6, Math.max(0, state.extraBaggage + delta));
             if (target === state.extraBaggage) return;
             playSoundEffect('tap');
@@ -1869,6 +1879,18 @@
             executeNextContinuousDraw();
         }
 
+        // 抽選アニメーション中は中央の「ボール表示」のみにする表示切替ヘルパー
+        function setLotteryDrawingUiMode(isDrawing) {
+            document.querySelectorAll('.lottery-standby-extra').forEach(el => {
+                el.classList.toggle('hidden', isDrawing);
+            });
+            const actionDock = document.getElementById('lotteryActionDock');
+            if (actionDock) {
+                actionDock.classList.toggle('opacity-0', isDrawing);
+                actionDock.classList.toggle('pointer-events-none', isDrawing);
+            }
+        }
+
         // 連続くじ引きのコア抽選＆カプセル開封アニメーション
         function executeNextContinuousDraw(forcedPoolOverride = null, keepSamePersonOrder = false) {
             if (isLotteryAnimating) return;
@@ -1883,33 +1905,32 @@
             // 1/20（5%）の確率で黄金のボール抽選！
             const isGolden = Math.random() < GOLDEN_BALL_PROBABILITY;
 
-            // カプセル画面に切り替えてシェイク＆割れ演出を実行
+            // 抽選中はボール以外の案内文・ボタンを非表示にしてカプセル演出のみを表示
             const capsuleView = document.getElementById('lotteryCapsuleView');
             const resultView = document.getElementById('lotteryResultView');
             const capsuleBtn = document.getElementById('lotteryCapsuleBtn');
             const halo = document.getElementById('capsuleGoldenHalo');
-            const goldenOverlay = document.getElementById('goldenBallCutinOverlay');
 
+            setLotteryDrawingUiMode(true);
             if (resultView) resultView.classList.add('hidden');
             if (capsuleView) capsuleView.classList.remove('hidden');
 
             if (capsuleBtn) {
-                capsuleBtn.classList.remove('capsule-float', 'capsule-opened', 'capsule-shaking');
+                capsuleBtn.classList.remove('capsule-float', 'capsule-opened', 'capsule-shaking', 'capsule-golden-charge');
                 applyCapsuleVisualTone(capsuleBtn, isGolden);
                 if (halo) halo.classList.toggle('hidden', !isGolden);
                 void capsuleBtn.offsetWidth;
-                capsuleBtn.classList.add('capsule-shaking');
+                capsuleBtn.classList.add(isGolden ? 'capsule-golden-charge' : 'capsule-shaking');
             }
 
             playSoundEffect('shake');
 
-            // 通常はテンポ重視（約0.46秒）、1/20の黄金ボール時は溜め＆カットインを伸ばす（約1.45秒）
-            const shakeToOpenMs = isGolden ? 620 : 220;
-            const openToRevealMs = isGolden ? 820 : 240;
+            // 通常はテンポ重視（約0.46秒）、1/20の黄金ボール時はボールの輝き＆溜め演出を長め（約1.45秒）に維持
+            const shakeToOpenMs = isGolden ? 980 : 220;
+            const openToRevealMs = isGolden ? 470 : 240;
 
             if (isGolden) {
                 setTimeout(() => {
-                    if (goldenOverlay) goldenOverlay.classList.remove('hidden');
                     playSoundEffect('golden');
                     spawnCelebrationParticles(true);
                 }, 140);
@@ -1918,10 +1939,12 @@
             // シェイク後にパカッと上下に割れる
             setTimeout(() => {
                 if (capsuleBtn) {
-                    capsuleBtn.classList.remove('capsule-shaking');
+                    capsuleBtn.classList.remove('capsule-shaking', 'capsule-golden-charge');
                     capsuleBtn.classList.add('capsule-opened');
                 }
-                if (!isGolden) {
+                if (isGolden) {
+                    spawnCelebrationParticles(true);
+                } else {
                     playSoundEffect('pop');
                     spawnCelebrationParticles(false);
                 }
@@ -1929,7 +1952,6 @@
 
             // カプセルが弾けた直後に当選チケットを表示
             setTimeout(() => {
-                if (goldenOverlay) goldenOverlay.classList.add('hidden');
                 const shuffled = shuffleArray(pool);
                 const pickedSeatNum = shuffled.pop();
                 state.lottery.remainingPool = shuffled;
@@ -1964,12 +1986,13 @@
                 state.lottery.capsuleToneIndex = (state.lottery.capsuleToneIndex + 1) % 5;
                 state.lottery.latchIconIndex = (state.lottery.latchIconIndex + 1) % CAPSULE_LATCH_ICONS.length;
 
-                // 次回待機用にカプセルの状態を戻しておく
+                // 次回待機用にカプセルとUIの状態を戻しておく
                 if (capsuleBtn) {
-                    capsuleBtn.classList.remove('capsule-opened', 'is-golden');
+                    capsuleBtn.classList.remove('capsule-opened', 'capsule-golden-charge', 'is-golden');
                     capsuleBtn.classList.add('capsule-float');
                 }
                 if (halo) halo.classList.add('hidden');
+                setLotteryDrawingUiMode(false);
 
                 // 最後の1人を引いた直後は誤ダブルタップでリセットされないよう短いガードを入れる
                 if (state.lottery.remainingPool.length === 0) {
@@ -2005,26 +2028,25 @@
             const resultView = document.getElementById('lotteryResultView');
             const capsuleBtn = document.getElementById('lotteryCapsuleBtn');
             const halo = document.getElementById('capsuleGoldenHalo');
-            const goldenOverlay = document.getElementById('goldenBallCutinOverlay');
 
+            setLotteryDrawingUiMode(true);
             if (resultView) resultView.classList.add('hidden');
             if (capsuleView) capsuleView.classList.remove('hidden');
 
             if (capsuleBtn) {
-                capsuleBtn.classList.remove('capsule-float', 'capsule-opened', 'capsule-shaking');
+                capsuleBtn.classList.remove('capsule-float', 'capsule-opened', 'capsule-shaking', 'capsule-golden-charge');
                 applyCapsuleVisualTone(capsuleBtn, isGolden);
                 if (halo) halo.classList.toggle('hidden', !isGolden);
                 void capsuleBtn.offsetWidth;
-                capsuleBtn.classList.add('capsule-shaking');
+                capsuleBtn.classList.add(isGolden ? 'capsule-golden-charge' : 'capsule-shaking');
             }
             playSoundEffect('shake');
 
-            const shakeToOpenMs = isGolden ? 620 : 220;
-            const openToRevealMs = isGolden ? 820 : 240;
+            const shakeToOpenMs = isGolden ? 980 : 220;
+            const openToRevealMs = isGolden ? 470 : 240;
 
             if (isGolden) {
                 setTimeout(() => {
-                    if (goldenOverlay) goldenOverlay.classList.remove('hidden');
                     playSoundEffect('golden');
                     spawnCelebrationParticles(true);
                 }, 140);
@@ -2032,17 +2054,18 @@
 
             setTimeout(() => {
                 if (capsuleBtn) {
-                    capsuleBtn.classList.remove('capsule-shaking');
+                    capsuleBtn.classList.remove('capsule-shaking', 'capsule-golden-charge');
                     capsuleBtn.classList.add('capsule-opened');
                 }
-                if (!isGolden) {
+                if (isGolden) {
+                    spawnCelebrationParticles(true);
+                } else {
                     playSoundEffect('pop');
                     spawnCelebrationParticles(false);
                 }
             }, shakeToOpenMs);
 
             setTimeout(() => {
-                if (goldenOverlay) goldenOverlay.classList.add('hidden');
                 const shuffled = shuffleArray(candidatePool);
                 const newSeatNum = shuffled.pop();
                 // さっきの番号をくじ箱に戻してシャッフル
@@ -2069,10 +2092,11 @@
                 state.lottery.isCurtainCovered = false;
 
                 if (capsuleBtn) {
-                    capsuleBtn.classList.remove('capsule-opened', 'is-golden');
+                    capsuleBtn.classList.remove('capsule-opened', 'capsule-golden-charge', 'is-golden');
                     capsuleBtn.classList.add('capsule-float');
                 }
                 if (halo) halo.classList.add('hidden');
+                setLotteryDrawingUiMode(false);
 
                 isLotteryAnimating = false;
                 saveState();
@@ -2280,140 +2304,180 @@
                 for (let t = 0; t < trials; t++) {
                     const shuffledPeople = shuffleArray(movablePeople);
                     const candidate = state.slots.map(s => ({ ...s }));
-
                     movableIndices.forEach((slotIdx, i) => {
-                        const p = shuffledPeople[i];
-                        candidate[slotIdx].personId = p.personId;
-                        candidate[slotIdx].prevSeatNum = state.roundCount === 0 && !sHasMovedBefore(state.slots)
-                            ? p.fromSeatNum
-                            : p.fromSeatNum;
+                        candidate[slotIdx].personId = shuffledPeople[i].personId;
+                        candidate[slotIdx].prevSeatNum = shuffledPeople[i].fromSeatNum;
                     });
-
-                    const sc = evaluateCandidateSlots(candidate, currentSeatByPerson);
-                    if (sc < bestScore) {
-                        bestScore = sc;
+                    const score = evaluateCandidateSlots(candidate, currentSeatByPerson);
+                    if (score < bestScore) {
+                        bestScore = score;
                         bestSlots = candidate;
-                        if (bestScore === 0) break;
                     }
                 }
 
-                // 2-opt 局所スワップ改善でさらにスコアを磨く
+                // 2-opt 局所スワップ改善でさらにスコアを磨く（大人数時も軽快に動作するよう上限ガード）
                 if (bestSlots && movableIndices.length >= 3) {
-                    for (let pass = 0; pass < 2; pass++) {
-                        for (let a = 0; a < movableIndices.length; a++) {
-                            for (let b = a + 1; b < movableIndices.length; b++) {
+                    const maxPairsToCheck = Math.min(movableIndices.length, 24);
+                    let improved = true;
+                    let passCount = 0;
+                    while (improved && passCount < 4) {
+                        improved = false;
+                        passCount++;
+                        for (let a = 0; a < maxPairsToCheck - 1; a++) {
+                            for (let b = a + 1; b < maxPairsToCheck; b++) {
                                 const idxA = movableIndices[a];
                                 const idxB = movableIndices[b];
-                                swapOccupantsInSlots(bestSlots, idxA, idxB);
-                                const newScore = evaluateCandidateSlots(bestSlots, currentSeatByPerson);
-                                if (newScore < bestScore) {
-                                    bestScore = newScore;
+                                // スワップして評価
+                                const tmpId = bestSlots[idxA].personId;
+                                const tmpPrev = bestSlots[idxA].prevSeatNum;
+                                bestSlots[idxA].personId = bestSlots[idxB].personId;
+                                bestSlots[idxA].prevSeatNum = bestSlots[idxB].prevSeatNum;
+                                bestSlots[idxB].personId = tmpId;
+                                bestSlots[idxB].prevSeatNum = tmpPrev;
+
+                                const trialScore = evaluateCandidateSlots(bestSlots, currentSeatByPerson);
+                                if (trialScore < bestScore) {
+                                    bestScore = trialScore;
+                                    improved = true;
                                 } else {
-                                    swapOccupantsInSlots(bestSlots, idxA, idxB);
+                                    // 改善しなければ元に戻す
+                                    bestSlots[idxB].personId = bestSlots[idxA].personId;
+                                    bestSlots[idxB].prevSeatNum = bestSlots[idxA].prevSeatNum;
+                                    bestSlots[idxA].personId = tmpId;
+                                    bestSlots[idxA].prevSeatNum = tmpPrev;
                                 }
                             }
                         }
                     }
                 }
 
-                // 固定席の prevSeatNum は維持表示
-                bestSlots.forEach(s => {
-                    if (s.locked && !s.isBaggage) {
-                        s.prevSeatNum = s.seatNum;
-                    }
-                });
+                // 固定席の prevSeatNum はクリア（動いていない表示にする）
+                if (bestSlots) {
+                    bestSlots.forEach(s => {
+                        if (s.locked || s.isBaggage) {
+                            s.prevSeatNum = null;
+                        }
+                    });
+                    state.slots = bestSlots;
+                }
 
-                state.slots = bestSlots;
                 state.roundCount += 1;
-                // トークお題も新しい話題へ自動更新
-                state.talkTopicIndex = (state.talkTopicIndex + 1) % TALK_TOPICS.length;
+                spotlightSlotIndex = null;
+                saveState();
 
                 if (overlay) overlay.classList.add('hidden');
                 isShuffleCutinRunning = false;
-
-                spawnCelebrationParticles(false);
-                saveState();
                 renderAll();
-                showToast(`✨ ${state.roundCount === 1 ? '席決め完了！' : `席替え（${state.roundCount}回目）完了！`}`);
-            }, 680);
+                spawnCelebrationParticles(false);
+                showToast(`✨ ${state.roundCount === 1 ? '席決め完了！' : `席替え ${state.roundCount}回目 完了！`} 新しい席へ移動しよう！`);
+            }, 900);
         }
 
-        function sHasMovedBefore(slots) {
-            return slots.some(s => s.prevSeatNum !== null);
+        // カットイン用カスタムSVG（デフォルト：スター＆パーティチケット）
+        function getPartyStarCutinSvg() {
+            return `
+                <svg viewBox="0 0 120 120" class="w-32 h-32 animate-spring">
+                    <defs>
+                        <linearGradient id="cutStarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFF2B8"/>
+                            <stop offset="50%" stop-color="#FFB800"/>
+                            <stop offset="100%" stop-color="#FF5773"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="60" cy="60" r="52" fill="rgba(255,184,0,0.14)" stroke="#FFB800" stroke-width="2.5" stroke-dasharray="6 5"/>
+                    <path d="M60 16 L71 44 L101 46 L78 65 L85 95 L60 79 L35 95 L42 65 L19 46 L49 44 Z" fill="url(#cutStarGrad)" stroke="#FFFDF7" stroke-width="3" stroke-linejoin="round"/>
+                    <circle cx="24" cy="24" r="5" fill="#0FE3B2"/>
+                    <circle cx="97" cy="26" r="4" fill="#38BDF8"/>
+                    <circle cx="96" cy="94" r="5" fill="#FFE066"/>
+                </svg>
+            `;
         }
 
-        function swapOccupantsInSlots(slotsArr, idxA, idxB) {
-            const tempPerson = slotsArr[idxA].personId;
-            const tempPrev = slotsArr[idxA].prevSeatNum;
-            slotsArr[idxA].personId = slotsArr[idxB].personId;
-            slotsArr[idxA].prevSeatNum = slotsArr[idxB].prevSeatNum;
-            slotsArr[idxB].personId = tempPerson;
-            slotsArr[idxB].prevSeatNum = tempPrev;
+        // カットイン用カスタムSVG（飲み物ON時のみ：ツインジョッキ乾杯）
+        function getDrinksCutinSvg() {
+            return `
+                <svg viewBox="0 0 140 120" class="w-36 h-32 animate-spring">
+                    <g transform="translate(18, 22) rotate(-14 35 45)">
+                        <rect x="14" y="24" width="38" height="52" rx="7" fill="#FFB800" stroke="#FFFDF7" stroke-width="3"/>
+                        <path d="M12 24 C12 12, 54 12, 54 24 Z" fill="#FFFDF7"/>
+                        <path d="M52 34 H62 C66 34, 66 58, 62 58 H52" fill="none" stroke="#FFFDF7" stroke-width="4" stroke-linecap="round"/>
+                    </g>
+                    <g transform="translate(62, 22) rotate(14 35 45)">
+                        <rect x="14" y="24" width="38" height="52" rx="7" fill="#F59E0B" stroke="#FFFDF7" stroke-width="3"/>
+                        <path d="M12 24 C12 12, 54 12, 54 24 Z" fill="#FFFDF7"/>
+                        <path d="M14 34 H4 C0 34, 0 58, 4 58 H14" fill="none" stroke="#FFFDF7" stroke-width="4" stroke-linecap="round"/>
+                    </g>
+                    <text x="70" y="22" text-anchor="middle" font-size="20">✨</text>
+                </svg>
+            `;
         }
 
-        // 2タップ手動入れ替え＆👑ピン留め固定
+        // 2タップ手動入れ替え操作
         function handleSeatCardTap(slotIndex) {
-            playSoundEffect('tap');
+            if (isShuffleCutinRunning) return;
+            const clicked = state.slots[slotIndex];
+            if (!clicked) return;
+
             if (swapSelectedSlotIndex === null) {
+                playSoundEffect('tap');
                 swapSelectedSlotIndex = slotIndex;
                 renderSeatsTab();
                 return;
             }
+
             if (swapSelectedSlotIndex === slotIndex) {
-                cancelSwapSelection(true);
-                renderSeatsTab();
+                cancelSwapSelection(false);
                 return;
             }
 
-            const firstIdx = swapSelectedSlotIndex;
-            const secondIdx = slotIndex;
-            const slotA = state.slots[firstIdx];
-            const slotB = state.slots[secondIdx];
+            // Undoスナップショットを残して2席の内容を入れ替え
+            state.undoSnapshot = JSON.parse(JSON.stringify({
+                slots: state.slots,
+                roundCount: state.roundCount,
+                pairHistory: state.pairHistory,
+                seatHistory: state.seatHistory
+            }));
 
-            if (!slotA.isBaggage && !slotB.isBaggage) {
-                // 座席同士なら席番（1..N）はテーブル上の位置に固定したまま中の人を入れ替え
-                const tmpPerson = slotA.personId;
-                const tmpPrev = slotA.prevSeatNum;
-                const tmpLock = slotA.locked;
-                slotA.personId = slotB.personId;
-                slotA.prevSeatNum = slotB.prevSeatNum;
-                slotA.locked = slotB.locked;
-                slotB.personId = tmpPerson;
-                slotB.prevSeatNum = tmpPrev;
-                slotB.locked = tmpLock;
+            const a = state.slots[swapSelectedSlotIndex];
+            const b = state.slots[slotIndex];
+
+            // 荷物枠と座席枠の入れ替えにも対応（座席番号の連続性を保ちつつ中身と属性を交換）
+            const copyA = { ...a };
+            const copyB = { ...b };
+
+            if (copyA.isBaggage !== copyB.isBaggage) {
+                state.slots[swapSelectedSlotIndex] = copyB;
+                state.slots[slotIndex] = copyA;
             } else {
-                // 荷物置き空席との入れ替え時はスロット丸ごと入れ替えて席番を上から順に振り直す
-                state.slots[firstIdx] = { ...slotB };
-                state.slots[secondIdx] = { ...slotA };
-                let runningNum = 1;
-                state.slots.forEach(s => {
-                    if (!s.isBaggage) {
-                        s.seatNum = runningNum++;
-                    } else {
-                        s.seatNum = null;
-                    }
-                });
+                // どちらも通常席なら中の人・移動元表示・固定状態を入れ替え（席番号はテーブル位置のまま維持）
+                state.slots[swapSelectedSlotIndex].personId = copyB.personId;
+                state.slots[swapSelectedSlotIndex].prevSeatNum = copyB.prevSeatNum;
+                state.slots[swapSelectedSlotIndex].locked = copyB.locked;
+
+                state.slots[slotIndex].personId = copyA.personId;
+                state.slots[slotIndex].prevSeatNum = copyA.prevSeatNum;
+                state.slots[slotIndex].locked = copyA.locked;
             }
 
             swapSelectedSlotIndex = null;
+            playSoundEffect('pop');
             syncLotteryPoolWithPinnedSeats();
             saveState();
             renderAll();
-            showToast('🔄 席を入れ替えました！');
+            showToast('🔄 2つの席を入れ替えました！');
         }
 
         function cancelSwapSelection(silent = false) {
-            if (swapSelectedSlotIndex !== null) {
-                swapSelectedSlotIndex = null;
-                if (!silent) {
-                    playSoundEffect('tap');
-                    renderSeatsTab();
-                }
-            }
+            if (swapSelectedSlotIndex === null) return;
+            swapSelectedSlotIndex = null;
+            if (!silent) playSoundEffect('tap');
+            renderSeatsTab();
         }
 
-        function togglePinSeat(event, slotIndex) {
+        // 座席の固定（👑）切替
+        function toggleSeatLock(event, slotIndex) {
             if (event) event.stopPropagation();
+            if (isLotteryAnimating || isShuffleCutinRunning) return;
             const slot = state.slots[slotIndex];
             if (!slot || slot.isBaggage) return;
             playSoundEffect('tap');
@@ -2421,42 +2485,18 @@
             syncLotteryPoolWithPinnedSeats();
             saveState();
             renderAll();
-            showToast(slot.locked
-                ? `👑 ${slot.seatNum}番席を固定しました`
-                : `🔓 ${slot.seatNum}番席の固定を解除しました`);
+            showToast(slot.locked ? `👑 ${slot.seatNum}番席を固定しました` : `🔓 ${slot.seatNum}番席の固定を解除しました`);
         }
 
-        function unlockAllPinnedSeats() {
+        // 早見チップをタップして移動先コースターをハイライト＆スクロール
+        function spotlightMovedSeat(targetSlotIndex) {
             playSoundEffect('tap');
-            let count = 0;
-            state.slots.forEach(s => {
-                if (s.locked) {
-                    s.locked = false;
-                    count++;
-                }
-            });
-            syncLotteryPoolWithPinnedSeats();
-            saveState();
-            renderAll();
-            showToast(count > 0 ? `🔓 ${count}席の固定をすべて解除しました` : '固定されている席はありません');
-        }
-
-        // 「今の席番タップで移動先が光る！」早見チップ動作
-        function spotlightCurrentPersonMove(prevSeatNum) {
-            playSoundEffect('tap');
-            const targetIdx = state.slots.findIndex(s => !s.isBaggage && s.prevSeatNum === prevSeatNum);
-            if (targetIdx === -1) return;
-
-            spotlightSlotIndex = targetIdx;
+            spotlightSlotIndex = targetSlotIndex;
             renderSeatsTab();
-
-            const cardEl = document.getElementById(`seat-coaster-${targetIdx}`);
+            const cardEl = document.getElementById(`seatCard-${targetSlotIndex}`);
             if (cardEl) {
                 cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
-            const destSeat = state.slots[targetIdx].seatNum;
-            showToast(`👀 旧 ${prevSeatNum}番 ➔ 新しい席は「${destSeat}番席」です！`);
-
             if (spotlightClearTimer) clearTimeout(spotlightClearTimer);
             spotlightClearTimer = setTimeout(() => {
                 spotlightSlotIndex = null;
@@ -2464,41 +2504,120 @@
             }, 2600);
         }
 
-        function rerollTalkTopic() {
-            playSoundEffect('tap');
-            state.talkTopicIndex = (state.talkTopicIndex + 1) % TALK_TOPICS.length;
-            saveState();
-            renderSeatsTab();
-        }
-
+        // 初期配置（1〜N番席）へ戻す
         function resetToFirstSeating() {
+            if (isLotteryAnimating || isShuffleCutinRunning) return;
             playSoundEffect('tap');
-            rebuildSlotsForCount(state.headcount, state.extraBaggage);
-            showToast('🎲 1番〜順番の初期配置に戻しました');
+            state.undoSnapshot = JSON.parse(JSON.stringify({
+                slots: state.slots,
+                roundCount: state.roundCount,
+                pairHistory: state.pairHistory,
+                seatHistory: state.seatHistory
+            }));
+            state.slots = createInitialSlots(state.headcount, state.extraBaggage);
+            state.roundCount = 0;
+            state.pairHistory = {};
+            state.seatHistory = {};
+            swapSelectedSlotIndex = null;
+            spotlightSlotIndex = null;
+            syncLotteryPoolWithPinnedSeats();
+            saveState();
+            renderAll();
+            showToast('🎲 初期配置（1〜' + state.headcount + '番席）に戻しました');
         }
 
+        // 1つ前の配置に戻す（Undo）
         function undoPreviousSeating() {
+            if (isLotteryAnimating || isShuffleCutinRunning) return;
             if (!state.undoSnapshot) return;
             playSoundEffect('tap');
-            state.slots = state.undoSnapshot.slots;
-            state.roundCount = state.undoSnapshot.roundCount;
-            state.pairHistory = state.undoSnapshot.pairHistory;
-            state.seatHistory = state.undoSnapshot.seatHistory;
+            const snap = state.undoSnapshot;
+            state.slots = snap.slots;
+            state.roundCount = snap.roundCount;
+            state.pairHistory = snap.pairHistory;
+            state.seatHistory = snap.seatHistory;
             state.undoSnapshot = null;
             swapSelectedSlotIndex = null;
+            spotlightSlotIndex = null;
+            syncLotteryPoolWithPinnedSeats();
             saveState();
             renderAll();
             showToast('↩️ 1つ前の座席配置に戻しました');
         }
 
+        // トークお題を引き直す
+        function rerollTalkTopic() {
+            playSoundEffect('tap');
+            let nextIdx = state.talkTopicIndex;
+            if (TALK_TOPICS.length > 1) {
+                while (nextIdx === state.talkTopicIndex) {
+                    nextIdx = Math.floor(Math.random() * TALK_TOPICS.length);
+                }
+            }
+            state.talkTopicIndex = nextIdx;
+            saveState();
+            renderSeatsTab();
+        }
+
         // =========================================================================
-        // 📺 拡大発表モーダル ＆ LINE共有テキスト生成（上座・A卓表記なし）
+        // 拡大発表ボード ＆ LINE共有（ネイティブ共有＋クリップボードフォールバック）
         // =========================================================================
         function openAnnounceBoardModal() {
             playSoundEffect('tap');
-            renderAnnounceBoardList();
             const modal = document.getElementById('announceBoardModal');
-            if (modal) modal.classList.remove('hidden');
+            const badge = document.getElementById('announceModalBadge');
+            const title = document.getElementById('announceModalTitle');
+            const sub = document.getElementById('announceModalSub');
+            const list = document.getElementById('announceBoardList');
+            if (!modal || !list) return;
+
+            const isMoved = state.roundCount > 0;
+            if (badge) badge.textContent = isMoved ? `ROUND ${state.roundCount}` : `SEAT MAP`;
+            if (title) title.textContent = isMoved ? `📺 席替え ${state.roundCount}回目 移動ボード` : `📺 現在の座席一覧（全${state.headcount}席）`;
+            if (sub) {
+                sub.textContent = isMoved
+                    ? '「今まで座っていた席番」から「新しい席番」へ移動！'
+                    : '「一斉で席決め！」を押すと移動前 ➔ 移動後が大きく表示されます';
+            }
+
+            const activeSeats = state.slots.filter(s => !s.isBaggage && s.seatNum !== null);
+            let rowsHtml = '';
+
+            if (isMoved) {
+                // 旧席番の昇順で並べると参加者が自分の番号を探しやすい
+                const sortedByPrev = [...activeSeats].sort((a, b) => {
+                    const pa = a.prevSeatNum || a.seatNum;
+                    const pb = b.prevSeatNum || b.seatNum;
+                    return pa - pb;
+                });
+
+                rowsHtml = sortedByPrev.map(s => {
+                    const fromNum = s.prevSeatNum || s.seatNum;
+                    const stayed = s.locked || fromNum === s.seatNum;
+                    return `
+                        <div class="rounded-2xl px-4 py-3 ${stayed ? 'bg-amber-400/15 border border-amber-400/45' : 'bg-white/10 border border-white/15'} flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-xl bg-slate-950/60 font-num text-xl font-bold text-slate-200">旧 ${fromNum}番</span>
+                                <span class="text-craft-amber font-black text-lg">➔</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                ${stayed ? '<span class="px-2 py-0.5 rounded-lg bg-amber-300 text-slate-950 text-xs font-black">👑 そのまま</span>' : ''}
+                                <span class="font-num text-3xl font-bold text-craft-mint">${s.seatNum}<span class="text-base font-body font-black text-craft-cream ml-0.5">番席</span></span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                rowsHtml = activeSeats.map(s => `
+                    <div class="rounded-2xl px-4 py-3 bg-white/10 border border-white/15 flex items-center justify-between">
+                        <span class="font-num text-2xl font-bold text-craft-amber">${s.seatNum}<span class="text-sm font-body font-black text-craft-cream ml-0.5">番席</span></span>
+                        <span class="text-xs font-black ${s.locked ? 'text-amber-300' : 'text-slate-300'}">${s.locked ? '👑 固定中' : '移動OK'}</span>
+                    </div>
+                `).join('');
+            }
+
+            list.innerHTML = rowsHtml;
+            modal.classList.remove('hidden');
         }
 
         function closeAnnounceBoardModal() {
@@ -2507,142 +2626,74 @@
             if (modal) modal.classList.add('hidden');
         }
 
-        function renderAnnounceBoardList() {
-            const listEl = document.getElementById('announceBoardList');
-            const subEl = document.getElementById('announceModalSub');
-            const titleEl = document.getElementById('announceModalTitle');
-            if (!listEl) return;
-
-            const hasMoved = sHasMovedBefore(state.slots);
-            if (titleEl) {
-                titleEl.textContent = hasMoved
-                    ? `📺 席替え移動ボード（${state.roundCount}回目）`
-                    : `📺 座席マップ一覧（${state.headcount}人）`;
-            }
-            if (subEl) {
-                subEl.textContent = hasMoved
-                    ? '「今まで座っていた席番」から「新しい席番」へ移動！'
-                    : '向かい合わせの座席番号リストです';
-            }
-
-            if (hasMoved) {
-                // 旧席番の昇順（旧1番の人、旧2番の人…）で並べると自分の移動先が一瞬で見つかる！
-                const movedItems = state.slots
-                    .filter(s => !s.isBaggage && s.seatNum !== null)
-                    .sort((a, b) => (a.prevSeatNum || a.seatNum) - (b.prevSeatNum || b.seatNum));
-
-                listEl.innerHTML = movedItems.map(s => {
-                    const fromNum = s.prevSeatNum || s.seatNum;
-                    const stayed = fromNum === s.seatNum;
-                    return `
-                        <div class="craft-panel rounded-2xl px-4 py-3 flex items-center justify-between gap-2 border ${s.locked ? 'border-amber-400/60' : 'border-white/15'}">
-                            <div class="flex items-center gap-2">
-                <p class="text-sm font-bold text-amber-100/95">
-                    ♨️ 福カエル＆湯けむり名泉の奇跡！特別チケット開封中…
-                </p>
-            </div>
-        </div>
-                            <span class="font-num text-xl font-bold ${stayed ? 'text-amber-300' : 'text-craft-mint'}">
-                                ${stayed ? '👑 そのまま' : '➔'}
-                            </span>
-                            <div class="flex items-center gap-1.5">
-                                <span class="text-xs font-black text-amber-200">新</span>
-                                <span class="font-num text-3xl font-bold text-craft-amber">${s.seatNum}</span>
-                                <span class="text-base font-black text-craft-cream">番席</span>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            } else {
-                const groups = splitSlotsIntoTableGroups(state.slots);
-                listEl.innerHTML = groups.map(group => {
-                    const rowCount = Math.ceil(group.items.length / 2);
-                    let html = group.label
-                        ? `<div class="text-xs font-black text-amber-200 pt-1">${group.label}</div>`
-                        : '';
-                    for (let r = 0; r < rowCount; r++) {
-                        const left = group.items[r * 2];
-                        const right = group.items[r * 2 + 1];
-                        const leftLabel = left && !left.isBaggage ? `${left.seatNum}番席` : '👜 空席';
-                        const rightLabel = right && !right.isBaggage ? `${right.seatNum}番席` : '👜 空席';
-                        html += `
-                            <div class="craft-panel rounded-2xl px-4 py-3 grid grid-cols-3 items-center text-center">
-                                <span class="font-num text-xl font-bold text-craft-cream">${leftLabel}</span>
-                                <span class="text-xs font-bold text-amber-200/75">◦─♨️─◦</span>
-                                <span class="font-num text-xl font-bold text-craft-cream">${rightLabel}</span>
-                            </div>
-                        `;
-                    }
-                    return html;
-                }).join('');
-            }
-        }
-
-        function buildShareSeatingText() {
-            const headerIcon = state.showDrinks ? '🍻' : '♨️';
-            const roundLabel = state.roundCount > 0 ? `（席替え ${state.roundCount}回目）` : `（全${state.headcount}人）`;
-            const lines = [`${headerIcon} 席決めアプリ 座席表 ${roundLabel}`];
-
+        function buildLineShareText() {
             const groups = splitSlotsIntoTableGroups(state.slots);
-            groups.forEach(group => {
-                if (group.label) lines.push(`\n【${group.label}】`);
+            const lines = [];
+            const headerIcon = state.showDrinks ? '🍻' : '🍺';
+            const titleSuffix = state.roundCount > 0 ? `（席替え ${state.roundCount}回目）` : `（全${state.headcount}人）`;
+            lines.push(`${headerIcon} 席ガチャアプリ 座席表 ${titleSuffix}`);
+            lines.push('━━━━━━━━━━━━');
+
+            groups.forEach((group, gIdx) => {
+                if (group.label) {
+                    if (gIdx > 0) lines.push('');
+                    lines.push(`【${group.label}】`);
+                }
                 const rowCount = Math.ceil(group.items.length / 2);
+                const centerMark = state.showDrinks ? '🍻' : '♨️';
                 for (let r = 0; r < rowCount; r++) {
-                    const L = group.items[r * 2];
-                    const R = group.items[r * 2 + 1];
-                    const formatCell = (s) => {
-                        if (!s || s.isBaggage) return '[👜空席]';
-                        if (s.prevSeatNum && s.prevSeatNum !== s.seatNum) {
-                            return `[${s.seatNum}番(旧${s.prevSeatNum})]`;
-                        }
-                        return `[${s.seatNum}番${s.locked ? '👑' : ''}]`;
+                    const left = group.items[r * 2];
+                    const right = group.items[r * 2 + 1];
+                    const fmt = (slot) => {
+                        if (!slot || slot.isBaggage) return '👜空席';
+                        const moveTag = (state.roundCount > 0 && slot.prevSeatNum && !slot.locked)
+                            ? `(旧${slot.prevSeatNum})`
+                            : (slot.locked ? '👑' : '');
+                        return `${slot.seatNum}番${moveTag}`;
                     };
-                    lines.push(`${formatCell(L)} ── ${formatCell(R)}`);
+                    lines.push(`${fmt(left)} ── ${centerMark} ── ${fmt(right)}`);
                 }
             });
 
-            lines.push(`\n💬 お題：${TALK_TOPICS[state.talkTopicIndex % TALK_TOPICS.length]}`);
+            lines.push('━━━━━━━━━━━━');
+            lines.push(`💬 お題：${TALK_TOPICS[state.talkTopicIndex % TALK_TOPICS.length]}`);
             return lines.join('\n');
         }
 
-        function copyTextSilently(text) {
+        function copyTextFallback(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            let ok = false;
             try {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.setAttribute('readonly', '');
-                ta.style.position = 'fixed';
-                ta.style.top = '-9999px';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                ta.setSelectionRange(0, text.length);
-                const ok = document.execCommand('copy');
-                document.body.removeChild(ta);
-                if (ok) return Promise.resolve(true);
+                ok = document.execCommand('copy');
             } catch (e) {
-                // フォールバックへ
+                ok = false;
             }
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
-            }
-            return Promise.resolve(false);
+            document.body.removeChild(ta);
+            return ok;
         }
 
         function copyLineShareText() {
             playSoundEffect('tap');
-            const text = buildShareSeatingText();
-            copyTextSilently(text).then(ok => {
-                showToast(ok ? '📋 座席表テキストをコピーしました！LINEに貼れます' : 'コピーできませんでした');
-            });
+            const text = buildLineShareText();
+            const ok = copyTextFallback(text);
+            showToast(ok ? '📋 LINE共有用の座席表をコピーしました！' : 'コピーできませんでした');
         }
 
         async function shareSeatingViaNative() {
             playSoundEffect('tap');
-            const text = buildShareSeatingText();
+            const text = buildLineShareText();
             if (navigator.share) {
                 try {
                     await navigator.share({
-                        title: '席決めアプリ 座席表',
+                        title: '席ガチャアプリ 座席表',
                         text
                     });
                     return;
@@ -2650,127 +2701,131 @@
                     if (err && err.name === 'AbortError') return;
                 }
             }
-            const ok = await copyTextSilently(text);
-            showToast(ok ? '📋 座席表をコピーしました！LINE等に貼り付けて送れます' : '共有テキストをコピーできませんでした');
+            const ok = copyTextFallback(text);
+            showToast(ok ? '📋 LINE共有用テキストをコピーしました！' : '共有に失敗しました');
         }
 
         // =========================================================================
-        // TAB 3: ⏱️ スリープ復帰対応タイマー ＆ 🎯 席番号ミニルーレット
+        // TAB 3: ⏱️ 実時間同期カウントダウンタイマー ＆ 席番号ミニルーレット
         // =========================================================================
-        function formatMMSS(totalSec) {
-            const sec = Math.max(0, Math.floor(totalSec));
-            const m = Math.floor(sec / 60);
-            const s = sec % 60;
-            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-        }
-
-        function startTimerIntervalLoop() {
-            if (timerIntervalId) clearInterval(timerIntervalId);
-            timerIntervalId = setInterval(() => {
-                if (!state || !state.timer.isRunning || !state.timer.endTimestamp) return;
-                const remain = Math.max(0, Math.ceil((state.timer.endTimestamp - Date.now()) / 1000));
-                state.timer.remainingSeconds = remain;
-                renderTimerWidgets();
-
-                if (remain <= 0) {
-                    state.timer.isRunning = false;
-                    state.timer.endTimestamp = null;
-                    clearInterval(timerIntervalId);
-                    timerIntervalId = null;
-                    saveState();
-                    renderTimerWidgets();
-                    triggerTimerAlarmPopup();
-                }
-            }, 350);
-        }
-
-        function toggleTimerRunning() {
-            playSoundEffect('tap');
-            if (state.timer.isRunning) {
-                // 一時停止
-                if (state.timer.endTimestamp) {
-                    state.timer.remainingSeconds = Math.max(0, Math.ceil((state.timer.endTimestamp - Date.now()) / 1000));
-                }
-                state.timer.isRunning = false;
-                state.timer.endTimestamp = null;
-                if (timerIntervalId) {
-                    clearInterval(timerIntervalId);
-                    timerIntervalId = null;
-                }
-            } else {
-                // 開始（0秒ならプリセット値から再スタート）
-                if (state.timer.remainingSeconds <= 0) {
-                    state.timer.remainingSeconds = state.timer.presetSeconds || 1800;
-                }
-                state.timer.isRunning = true;
-                state.timer.endTimestamp = Date.now() + state.timer.remainingSeconds * 1000;
-                startTimerIntervalLoop();
-            }
-            saveState();
-            renderTimerWidgets();
+        function formatClockSeconds(totalSec) {
+            const safe = Math.max(0, Math.floor(totalSec));
+            const mins = Math.floor(safe / 60);
+            const secs = safe % 60;
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
         }
 
         function setTimerPresetMinutes(mins) {
             playSoundEffect('tap');
-            const total = Math.max(60, mins * 60);
+            stopTimerIntervalOnly();
+            const secs = Math.max(60, Math.min(180 * 60, mins * 60));
+            state.timer.presetSeconds = secs;
+            state.timer.remainingSeconds = secs;
             state.timer.isRunning = false;
             state.timer.endTimestamp = null;
-            state.timer.presetSeconds = total;
-            state.timer.remainingSeconds = total;
-            if (timerIntervalId) {
-                clearInterval(timerIntervalId);
-                timerIntervalId = null;
-            }
             saveState();
-            renderTimerWidgets();
+            renderTimerTab();
+            renderHeaderAndNav();
             showToast(`⏱️ タイマーを ${mins}分 にセットしました`);
         }
 
         function adjustTimerMinutes(deltaMins) {
             playSoundEffect('tap');
             const addSec = deltaMins * 60;
-            state.timer.presetSeconds = Math.min(7200, Math.max(60, state.timer.presetSeconds + addSec));
-            state.timer.remainingSeconds = Math.min(7200, Math.max(5, state.timer.remainingSeconds + addSec));
-            if (state.timer.isRunning) {
-                state.timer.endTimestamp = Date.now() + state.timer.remainingSeconds * 1000;
+            state.timer.presetSeconds = Math.max(60, Math.min(180 * 60, state.timer.presetSeconds + addSec));
+            state.timer.remainingSeconds = Math.max(5, Math.min(180 * 60, state.timer.remainingSeconds + addSec));
+            if (state.timer.isRunning && state.timer.endTimestamp) {
+                state.timer.endTimestamp += addSec * 1000;
             }
             saveState();
-            renderTimerWidgets();
+            renderTimerTab();
+            renderHeaderAndNav();
         }
 
         function startFiveSecondTestTimer() {
             playSoundEffect('tap');
+            stopTimerIntervalOnly();
             state.timer.presetSeconds = 5;
             state.timer.remainingSeconds = 5;
             state.timer.isRunning = true;
             state.timer.endTimestamp = Date.now() + 5000;
             startTimerIntervalLoop();
             saveState();
-            renderTimerWidgets();
-            showToast('⚡ 5秒テストカウント開始！');
+            renderTimerTab();
+            renderHeaderAndNav();
+            showToast('⚡ 5秒テストタイマーをスタートしました！');
+        }
+
+        function toggleTimerRunning() {
+            playSoundEffect('tap');
+            if (state.timer.isRunning) {
+                syncTimerFromWallClock();
+                state.timer.isRunning = false;
+                state.timer.endTimestamp = null;
+                stopTimerIntervalOnly();
+            } else {
+                if (state.timer.remainingSeconds <= 0) {
+                    state.timer.remainingSeconds = state.timer.presetSeconds;
+                }
+                state.timer.isRunning = true;
+                state.timer.endTimestamp = Date.now() + state.timer.remainingSeconds * 1000;
+                startTimerIntervalLoop();
+            }
+            saveState();
+            renderTimerTab();
+            renderHeaderAndNav();
         }
 
         function resetTimerToPreset() {
             playSoundEffect('tap');
+            stopTimerIntervalOnly();
             state.timer.isRunning = false;
             state.timer.endTimestamp = null;
-            if (state.timer.presetSeconds <= 5) {
-                state.timer.presetSeconds = 1800;
-            }
             state.timer.remainingSeconds = state.timer.presetSeconds;
+            saveState();
+            renderTimerTab();
+            renderHeaderAndNav();
+        }
+
+        function stopTimerIntervalOnly() {
             if (timerIntervalId) {
                 clearInterval(timerIntervalId);
                 timerIntervalId = null;
             }
-            saveState();
-            renderTimerWidgets();
+        }
+
+        function startTimerIntervalLoop() {
+            stopTimerIntervalOnly();
+            timerIntervalId = setInterval(() => {
+                syncTimerFromWallClock();
+            }, 250);
+        }
+
+        // スマホのスリープ復帰でもズレない実時間差分同期
+        function syncTimerFromWallClock() {
+            if (!state || !state.timer.isRunning || !state.timer.endTimestamp) return;
+            const remaining = Math.max(0, Math.ceil((state.timer.endTimestamp - Date.now()) / 1000));
+            if (remaining !== state.timer.remainingSeconds) {
+                state.timer.remainingSeconds = remaining;
+                renderTimerTab();
+                renderHeaderAndNav();
+            }
+            if (remaining <= 0) {
+                state.timer.isRunning = false;
+                state.timer.endTimestamp = null;
+                stopTimerIntervalOnly();
+                saveState();
+                renderTimerTab();
+                renderHeaderAndNav();
+                triggerTimerAlarmPopup();
+            }
         }
 
         function triggerTimerAlarmPopup() {
             playSoundEffect('alarm');
             spawnCelebrationParticles(false);
-            const iconEl = document.getElementById('alarmModalIcon');
-            if (iconEl) iconEl.textContent = state.showDrinks ? '🍻' : '♨️';
+            const icon = document.getElementById('alarmModalIcon');
+            if (icon) icon.textContent = state.showDrinks ? '🍻' : '🎉';
             const modal = document.getElementById('timerAlarmModal');
             if (modal) modal.classList.remove('hidden');
         }
@@ -2785,34 +2840,26 @@
             closeTimerAlarmModal();
             resetContinuousLottery(false);
             switchTab('lottery');
-            showToast('🎰 席替え用の新しいくじ箱を用意しました！');
+            showToast('🎰 席替え用の新しいくじ箱を準備しました！');
         }
 
         function jumpFromAlarmToSmartShuffle() {
             closeTimerAlarmModal();
             switchTab('seats');
-            setTimeout(() => runSmartSekigaeShuffle(), 120);
+            setTimeout(() => runSmartSekigaeShuffle(), 160);
         }
 
         // 席番号ミニルーレット
-        function getCurrentRouletteThemes() {
+        function getActiveRouletteThemes() {
             return state.showDrinks ? ROULETTE_THEMES_DRINKS : ROULETTE_THEMES_DEFAULT;
         }
 
         function cycleRouletteTheme() {
             playSoundEffect('tap');
-            const themes = getCurrentRouletteThemes();
+            const themes = getActiveRouletteThemes();
             state.rouletteThemeIndex = (state.rouletteThemeIndex + 1) % themes.length;
             saveState();
-            renderRouletteSection();
-        }
-
-        function describeSeatRowPosition(seatNum) {
-            const idx = state.slots.findIndex(s => !s.isBaggage && s.seatNum === seatNum);
-            if (idx === -1) return `全${state.headcount}席の中から当選！`;
-            const side = idx % 2 === 0 ? '左列' : '右列';
-            const row = Math.floor(idx / 2) + 1;
-            return `テーブル上から ${row}列目・${side} の方！`;
+            renderTimerTab();
         }
 
         function spinSeatNumberRoulette() {
@@ -2822,41 +2869,56 @@
             const seatOut = document.getElementById('rouletteSeatOutput');
             const locOut = document.getElementById('rouletteLocationOutput');
             const btnLabel = document.getElementById('rouletteSpinBtnLabel');
-            if (btnLabel) btnLabel.textContent = '🎲 抽選中…';
 
-            let ticks = 0;
-            const totalTicks = 16;
-            const spinTimer = setInterval(() => {
-                ticks++;
-                const randNum = Math.floor(Math.random() * state.headcount) + 1;
-                if (seatOut) seatOut.textContent = `${randNum} 番席`;
-                if (locOut) locOut.textContent = 'ドラムロール中…';
+            if (btnLabel) btnLabel.textContent = '抽選中… 🍺';
+            if (locOut) locOut.textContent = 'どの席番号に決まるかな…？';
+
+            const totalTicks = 18;
+            let tick = 0;
+
+            const step = () => {
+                tick++;
+                const randSeat = Math.floor(Math.random() * state.headcount) + 1;
+                if (seatOut) {
+                    seatOut.textContent = `${randSeat} 番席`;
+                    seatOut.className = 'font-num text-4xl font-bold text-craft-amber';
+                }
                 playSoundEffect('tick');
 
-                if (ticks >= totalTicks) {
-                    clearInterval(spinTimer);
+                if (tick < totalTicks) {
+                    const delay = 45 + Math.floor(tick * 11);
+                    setTimeout(step, delay);
+                } else {
                     const finalSeat = Math.floor(Math.random() * state.headcount) + 1;
-                    if (seatOut) seatOut.textContent = `🎉 ${finalSeat} 番席！！`;
-                    if (locOut) locOut.textContent = describeSeatRowPosition(finalSeat);
-                    if (btnLabel) btnLabel.textContent = '🎰 もう1回 SPIN!';
+                    const actualSlotIdx = state.slots.findIndex(s => !s.isBaggage && s.seatNum === finalSeat);
+                    const sideHint = actualSlotIdx !== -1
+                        ? (actualSlotIdx % 2 === 0 ? '左列サイド' : '右列サイド')
+                        : (finalSeat % 2 === 1 ? '左列サイド' : '右列サイド');
+                    if (seatOut) {
+                        seatOut.textContent = `🎉 ${finalSeat} 番席！`;
+                        seatOut.className = 'font-display text-3xl text-craft-mint glow-amber animate-spring';
+                    }
+                    if (locOut) {
+                        locOut.textContent = `🎯 ${finalSeat}番席（${sideHint}）の方に決定しました！`;
+                    }
+                    if (btnLabel) btnLabel.textContent = '🎰 もう一回 SPIN!';
                     playSoundEffect('pop');
                     spawnCelebrationParticles(false);
                     isRouletteSpinning = false;
                 }
-            }, 65);
+            };
+            step();
         }
 
         // =========================================================================
-        // TAB 4: ⚙️ 設定・スマホ実機向け機能（PWA / Wake Lock / リセット確認）
+        // TAB 4: ⚙️ 設定・表示切替・画面スリープ防止（Wake Lock）・初期化
         // =========================================================================
         function toggleShowDrinks() {
             playSoundEffect('tap');
             state.showDrinks = !state.showDrinks;
             saveState();
             renderAll();
-            showToast(state.showDrinks
-                ? '🍻 飲み物・乾杯モチーフを表示しました'
-                : '✨ 飲み物モチーフを非表示にしました');
+            showToast(state.showDrinks ? '🍻 飲み物・乾杯モチーフをONにしました' : '✨ 飲み物モチーフを非表示にしました');
         }
 
         function toggleMultiTableMode() {
@@ -2864,9 +2926,7 @@
             state.multiTableMode = !state.multiTableMode;
             saveState();
             renderAll();
-            showToast(state.multiTableMode
-                ? '🪑 複数テーブル分割表示をONにしました'
-                : '🪑 1つの対面ロングテーブル表示に戻しました');
+            showToast(state.multiTableMode ? '🪑 複数テーブル表示をONにしました' : '🪑 卓分けなしの1テーブル表示に戻しました');
         }
 
         function setTableCapacityUnit(unit) {
@@ -2874,319 +2934,336 @@
             state.tableCapacityUnit = unit;
             saveState();
             renderAll();
-            showToast(`1テーブルの定員目安を ${unit}人 に変更しました`);
         }
 
+        async function requestWakeLockSafe() {
+            if (!('wakeLock' in navigator)) return false;
+            try {
+                wakeLockSentinel = await navigator.wakeLock.request('screen');
+                wakeLockSentinel.addEventListener('release', () => {
+                    wakeLockSentinel = null;
+                });
+                return true;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        async function releaseWakeLockSafe() {
+            if (wakeLockSentinel) {
+                try {
+                    await wakeLockSentinel.release();
+                } catch (err) {
+                    // 無視
+                }
+                wakeLockSentinel = null;
+            }
+        }
+
+        async function toggleKeepScreenAwake() {
+            playSoundEffect('tap');
+            if (!keepScreenAwakeEnabled) {
+                const ok = await requestWakeLockSafe();
+                if (ok) {
+                    keepScreenAwakeEnabled = true;
+                    showToast('🔆 画面スリープ防止をONにしました');
+                } else {
+                    keepScreenAwakeEnabled = false;
+                    showToast('ℹ️ このブラウザでは自動スリープ防止に非対応です');
+                }
+            } else {
+                keepScreenAwakeEnabled = false;
+                await releaseWakeLockSafe();
+                showToast('🌙 画面スリープ防止をOFFにしました');
+            }
+            renderSettingsTab();
+        }
+
+        function unlockAllPinnedSeats() {
+            playSoundEffect('tap');
+            let count = 0;
+            state.slots.forEach(s => {
+                if (s.locked) {
+                    s.locked = false;
+                    count++;
+                }
+            });
+            if (count === 0) {
+                showToast('現在、固定（👑）されている席はありません');
+                return;
+            }
+            syncLotteryPoolWithPinnedSeats();
+            saveState();
+            renderAll();
+            showToast(`🔓 ${count}席の固定をすべて解除しました`);
+        }
+
+        // 誤タップ防止の2段階リセット（confirm()は使用しない）
         function handleFullResetTap() {
+            if (isLotteryAnimating || isShuffleCutinRunning) return;
+            playSoundEffect('tap');
             const btn = document.getElementById('fullResetAppBtn');
             if (!fullResetConfirmPending) {
-                playSoundEffect('tap');
                 fullResetConfirmPending = true;
                 if (btn) {
-                    btn.textContent = '⚠️ もう一度タップで初期状態（8人）へリセット実行';
-                    btn.classList.add('bg-rose-600/35', 'border-rose-300');
+                    btn.textContent = '⚠️ 本当に初期化しますか？（もう一度タップで実行）';
+                    btn.classList.add('bg-rose-500/35', 'border-rose-300');
                 }
                 if (fullResetConfirmTimer) clearTimeout(fullResetConfirmTimer);
                 fullResetConfirmTimer = setTimeout(() => {
                     fullResetConfirmPending = false;
                     renderSettingsTab();
-                }, 3500);
+                }, 3800);
                 return;
             }
 
-            // 2回目のタップでリセット実行
             fullResetConfirmPending = false;
             if (fullResetConfirmTimer) clearTimeout(fullResetConfirmTimer);
-            if (timerIntervalId) {
-                clearInterval(timerIntervalId);
-                timerIntervalId = null;
-            }
+            stopTimerIntervalOnly();
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
             state = createDefaultState();
+            swapSelectedSlotIndex = null;
+            spotlightSlotIndex = null;
+
+            const rSeat = document.getElementById('rouletteSeatOutput');
+            const rLoc = document.getElementById('rouletteLocationOutput');
+            if (rSeat) {
+                rSeat.textContent = '何番席かな？';
+                rSeat.className = 'font-display text-2xl text-craft-cream';
+            }
+            if (rLoc) rLoc.textContent = 'SPINボタンを押してスタート！';
+
             saveState();
             applyBodyFontMood();
             renderAll();
-            playSoundEffect('pop');
-            showToast('✨ アプリを初期状態（8人）にリセットしました');
+            showToast('🗑️ アプリを初期状態（8人）にリセットしました');
         }
 
-        // 画面スリープ防止（Screen Wake Lock API）
-        async function toggleKeepScreenAwake() {
-            playSoundEffect('tap');
-            if (!('wakeLock' in navigator)) {
-                showToast('⚠️ このブラウザはスリープ防止API非対応です（本体設定をご利用ください）');
-                return;
-            }
-            try {
-                if (!keepScreenAwakeEnabled) {
-                    wakeLockSentinel = await navigator.wakeLock.request('screen');
-                    keepScreenAwakeEnabled = true;
-                    wakeLockSentinel.addEventListener('release', () => {
-                        renderSettingsTab();
-                    });
-                    showToast('🔆 画面スリープ防止をONにしました');
-                } else {
-                    keepScreenAwakeEnabled = false;
-                    if (wakeLockSentinel) {
-                        await wakeLockSentinel.release();
-                        wakeLockSentinel = null;
-                    }
-                    showToast('画面スリープ防止をOFFにしました');
-                }
-            } catch (err) {
-                keepScreenAwakeEnabled = false;
-                showToast('⚠️ スリープ防止を有効化できませんでした（省電力モード等をご確認ください）');
-            }
+        // =========================================================================
+        // 画面全体の描画関数群（レンダリング）
+        // =========================================================================
+        function renderAll() {
+            applyBodyFontMood();
+            renderHeaderAndNav();
+            renderTabVisibility();
+            renderLotteryTab();
+            renderSeatsTab();
+            renderTimerTab();
             renderSettingsTab();
         }
 
-        // PWAマニフェストの動的注入（GitHub Pages等のサブパス公開でも壊れない相対パス設計）
-        function setupDynamicPwaManifest() {
-            try {
-                const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE066"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs><rect width="192" height="192" rx="44" fill="#0E121E"/><rect x="28" y="28" width="136" height="136" rx="34" fill="url(#g)"/><circle cx="68" cy="68" r="12" fill="#1A1103"/><circle cx="124" cy="68" r="12" fill="#1A1103"/><circle cx="96" cy="96" r="12" fill="#1A1103"/><circle cx="68" cy="124" r="12" fill="#1A1103"/><circle cx="124" cy="124" r="12" fill="#1A1103"/></svg>`;
-                const iconDataUrl = 'data:image/svg+xml,' + encodeURIComponent(iconSvg);
-                const startHref = window.location.href.split('#')[0];
-                const manifest = {
-                    name: '席決めアプリ - スマホ連続くじ引き＆席替え',
-                    short_name: '席決めアプリ',
-                    description: '人数を決めるだけで使える連続くじ引き＆対面ロングテーブル席替えアプリ',
-                    start_url: startHref,
-                    display: 'standalone',
-                    background_color: '#0E121E',
-                    theme_color: '#0E121E',
-                    orientation: 'portrait',
-                    icons: [
-                        { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
-                        { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any' }
-                    ]
-                };
-                const link = document.createElement('link');
-                link.rel = 'manifest';
-                link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
-                document.head.appendChild(link);
-            } catch (e) {
-                // マニフェスト生成不可環境ではスキップ
-            }
-        }
-
-        // =========================================================================
-        // カットイン用カスタムSVG（飲み物OFF時のスター＆チケット ／ ON時のツインジョッキ）
-        // =========================================================================
-        function getPartyStarCutinSvg() {
-            return `
-                <svg viewBox="0 0 140 140" class="w-32 h-32 drop-shadow-[0_0_20px_rgba(255,184,0,0.6)]">
-                    <circle cx="70" cy="70" r="56" fill="rgba(255,184,0,0.14)" stroke="#FFE066" stroke-width="3" stroke-dasharray="8 6"/>
-                    <rect x="26" y="46" width="88" height="48" rx="12" transform="rotate(-10 70 70)" fill="#FFB800" stroke="#FFFBEB" stroke-width="3"/>
-                    <path d="M70 30 L78 52 L102 54 L83 69 L89 92 L70 79 L51 92 L57 69 L38 54 L62 52 Z" fill="#FFFDF7" stroke="#9E5900" stroke-width="2.5"/>
-                </svg>
-            `;
-        }
-
-        function getDrinksCutinSvg() {
-            return `
-                <svg viewBox="0 0 140 140" class="w-32 h-32 drop-shadow-[0_0_20px_rgba(255,184,0,0.65)]">
-                    <circle cx="70" cy="40" r="14" fill="rgba(255,235,130,0.35)"/>
-                    <g transform="rotate(-12 48 82)">
-                        <rect x="24" y="48" width="38" height="54" rx="8" fill="#FFB800" stroke="#FFFBEB" stroke-width="3"/>
-                        <path d="M22 50 Q32 36 44 46 Q56 36 64 50 Z" fill="#FFFFFF"/>
-                        <path d="M24 62 H14 V88 H24" fill="none" stroke="#FFFBEB" stroke-width="4" stroke-linecap="round"/>
-                    </g>
-                    <g transform="rotate(12 92 82)">
-                        <rect x="78" y="48" width="38" height="54" rx="8" fill="#FFB800" stroke="#FFFBEB" stroke-width="3"/>
-                        <path d="M76 50 Q86 36 98 46 Q110 36 118 50 Z" fill="#FFFFFF"/>
-                        <path d="M116 62 H126 V88 H116" fill="none" stroke="#FFFBEB" stroke-width="4" stroke-linecap="round"/>
-                    </g>
-                    <path d="M70 18 L73 30 M56 24 L63 33 M84 24 L77 33" stroke="#FFE066" stroke-width="3.5" stroke-linecap="round"/>
-                </svg>
-            `;
-        }
-
-        // =========================================================================
-        // UI レンダリング関数群
-        // =========================================================================
         function renderHeaderAndNav() {
-            const brandBadge = document.getElementById('headerBrandBadge');
-            const brandSub = document.getElementById('headerBrandSub');
+            const badge = document.getElementById('headerBrandBadge');
+            const sub = document.getElementById('headerBrandSub');
+            if (badge) badge.textContent = state.showDrinks ? '🍻' : '🍺';
+            if (sub) sub.textContent = state.showDrinks ? '🍻 ♨️ 🐸' : '♨️ 🐸';
+
+            // 稼働中タイマーのヘッダーバッジ
+            const pill = document.getElementById('headerTimerPill');
+            const pillText = document.getElementById('headerTimerText');
+            if (pill && pillText) {
+                if (state.timer.isRunning) {
+                    pill.classList.remove('hidden');
+                    pill.classList.add('flex');
+                    pillText.textContent = formatClockSeconds(state.timer.remainingSeconds);
+                } else {
+                    pill.classList.add('hidden');
+                    pill.classList.remove('flex');
+                }
+            }
+
             const fontLabel = document.getElementById('headerFontLabel');
+            const labels = { pop: 'ポップ', retro: 'レトロ', bold: '極太' };
+            if (fontLabel) fontLabel.textContent = labels[state.fontMood] || 'ポップ';
+
             const soundBtn = document.getElementById('headerSoundBtn');
+            if (soundBtn) soundBtn.textContent = state.soundEnabled ? '🔊' : '🔇';
 
-            if (brandBadge) {
-                brandBadge.textContent = state.showDrinks ? '🍻' : '🎲';
-            }
-            if (brandSub) {
-                brandSub.textContent = state.showDrinks
-                    ? '🍻 ♨️ 🐸'
-                    : '♨️ 🐸';
-            }
-            if (fontLabel) {
-                const map = { pop: 'ポップ', retro: 'レトロ', bold: '極太' };
-                fontLabel.textContent = map[state.fontMood] || 'ポップ';
-            }
-            if (soundBtn) {
-                soundBtn.textContent = state.soundEnabled ? '🔊' : '🔇';
-            }
+            // ボトムナビゲーションのアクティブ状態
+            ['lottery', 'seats', 'timer', 'settings'].forEach(tab => {
+                const btn = document.getElementById(`tabBtn-${tab}`);
+                if (!btn) return;
+                const isActive = state.activeTab === tab;
+                btn.className = isActive
+                    ? 'py-1.5 rounded-2xl flex flex-col items-center justify-center gap-0.5 bg-craft-amber/20 border border-craft-amber/50 text-craft-amber tap-pop'
+                    : 'py-1.5 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-slate-400 border border-transparent tap-pop';
+            });
+        }
 
-            // タブの表示切り替えとボトムナビ強調
-            const tabs = ['lottery', 'seats', 'timer', 'settings'];
-            tabs.forEach(t => {
-                const pane = document.getElementById(`pane-${t}`);
-                const btn = document.getElementById(`tabBtn-${t}`);
-                const isActive = state.activeTab === t;
-                if (pane) pane.classList.toggle('hidden', !isActive);
-                if (btn) {
-                    btn.className = isActive
-                        ? 'py-1.5 rounded-2xl flex flex-col items-center justify-center gap-0.5 bg-craft-amber/20 border border-craft-amber/50 text-craft-amber tap-pop'
-                        : 'py-1.5 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-slate-400 border border-transparent tap-pop';
+        function renderTabVisibility() {
+            ['lottery', 'seats', 'timer', 'settings'].forEach(tab => {
+                const pane = document.getElementById(`pane-${tab}`);
+                if (!pane) return;
+                if (state.activeTab === tab) {
+                    pane.classList.remove('hidden');
+                } else {
+                    pane.classList.add('hidden');
                 }
             });
         }
 
+        // TAB 1: 連続くじ引きタブ描画
         function renderLotteryTab() {
-            const hcEl = document.getElementById('lotteryHeadcountNum');
-            const remEl = document.getElementById('lotteryRemainNum');
-            const subEl = document.getElementById('lotteryTotalSub');
+            const lott = state.lottery;
+            const remain = lott.remainingPool.length;
+            const total = lott.totalToDraw;
+
+            const hcNum = document.getElementById('lotteryHeadcountNum');
+            const remNum = document.getElementById('lotteryRemainNum');
+            const totSub = document.getElementById('lotteryTotalSub');
+            if (hcNum) hcNum.textContent = state.headcount;
+            if (remNum) remNum.textContent = remain;
+            if (totSub) totSub.textContent = `/${total}`;
+
             const capsuleView = document.getElementById('lotteryCapsuleView');
             const resultView = document.getElementById('lotteryResultView');
-            const standbyPill = document.getElementById('lotteryStandbyPill');
-            const standbyHint = document.getElementById('lotteryStandbyHint');
             const capsuleBtn = document.getElementById('lotteryCapsuleBtn');
             const latchIcon = document.getElementById('capsuleLatchIcon');
+            const standbyPill = document.getElementById('lotteryStandbyPill');
+            const standbyHint = document.getElementById('lotteryStandbyHint');
 
-            const remainCount = state.lottery.remainingPool.length;
-            const totalToDraw = state.lottery.totalToDraw || state.headcount;
-            const cur = state.lottery.currentResult;
-            const showResult = Boolean(cur && !state.lottery.isCurtainCovered);
-
-            if (hcEl) hcEl.textContent = state.headcount;
-            if (remEl) remEl.textContent = remainCount;
-            if (subEl) subEl.textContent = `/${totalToDraw}`;
-
-            if (!showResult) {
-                if (capsuleView) capsuleView.classList.remove('hidden');
-                if (resultView) resultView.classList.add('hidden');
-
-                if (capsuleBtn && !isLotteryAnimating) {
-                    applyCapsuleVisualTone(capsuleBtn, false);
-                }
-                if (latchIcon) {
-                    latchIcon.textContent = CAPSULE_LATCH_ICONS[state.lottery.latchIconIndex % CAPSULE_LATCH_ICONS.length];
-                }
-                if (standbyPill) {
-                    standbyPill.textContent = state.lottery.isCurtainCovered
-                        ? `🙈 前の番号を伏せました（残り ${remainCount}人）`
-                        : `全 ${totalToDraw} 席 シャッフル準備OK！`;
-                }
-                if (standbyHint) {
-                    standbyHint.textContent = state.lottery.isCurtainCovered
-                        ? `次の人（${state.lottery.drawnCount + 1}人目）がタップして引いてください！`
-                        : 'ボールまたは下のボタンをタップしてスタート！';
-                }
-            } else {
-                if (capsuleView) capsuleView.classList.add('hidden');
-                if (resultView) resultView.classList.remove('hidden');
-
-                const orderBadge = document.getElementById('ticketOrderBadge');
-                const remainInline = document.getElementById('ticketRemainInlineBadge');
-                const allDoneBadge = document.getElementById('ticketAllDoneBadge');
-                const outerFrame = document.getElementById('lotteryTicketOuterFrame');
-                const goldenBanner = document.getElementById('ticketGoldenBanner');
-                const topCaption = document.getElementById('ticketTopCaption');
-                const bigSeatNum = document.getElementById('ticketBigSeatNum');
-                const luckyStamp = document.getElementById('ticketLuckyStamp');
-                const miniAction = document.getElementById('ticketMiniAction');
-                const luckyPoint = document.getElementById('ticketLuckyPoint');
-
-                if (orderBadge) orderBadge.textContent = `${cur.order}人目 / ${cur.totalToDraw}人`;
-                if (remainInline) {
-                    remainInline.textContent = `残り ${remainCount}人`;
-                    remainInline.classList.toggle('hidden', remainCount === 0);
-                }
-                if (allDoneBadge) {
-                    allDoneBadge.classList.toggle('hidden', remainCount > 0);
-                }
-
-                // チケットフレーム装飾（1/20黄金チケット or 6色ネオン切替）
-                if (outerFrame) {
-                    if (cur.isGolden) {
-                        outerFrame.className = 'relative w-full max-w-[332px] rounded-3xl p-4 golden-ticket-card animate-spring';
-                    } else {
-                        const theme = TICKET_NEON_THEMES[cur.themeIndex % TICKET_NEON_THEMES.length];
-                        outerFrame.className = `relative w-full max-w-[332px] rounded-3xl p-4 border-2 ${theme.bg} ${theme.border} ${theme.shadow} animate-spring`;
-                    }
-                }
-                if (goldenBanner) goldenBanner.classList.toggle('hidden', !cur.isGolden);
-                if (topCaption) {
-                    topCaption.textContent = cur.isGolden ? 'GOLDEN LUCKY SEAT' : 'YOUR SEAT NUMBER';
-                }
-                if (bigSeatNum) bigSeatNum.textContent = cur.seatNum;
-                if (luckyStamp) {
-                    luckyStamp.textContent = cur.stamp || '特等席!';
-                    luckyStamp.className = cur.isGolden
-                        ? 'lucky-stamp top-2.5 bg-yellow-300/25 text-yellow-200'
-                        : 'lucky-stamp top-2.5 bg-amber-400/20 text-amber-200';
-                }
-                if (miniAction) miniAction.textContent = cur.miniAction || '✌️ 着席したらお隣さんにピースで挨拶！';
-                if (luckyPoint) luckyPoint.textContent = cur.luckyPoint;
-            }
-
-            // 下部メインボタン＆サブボタンの文言更新
             const primaryBtn = document.getElementById('lotteryPrimaryDrawBtn');
             const primaryIcon = document.getElementById('lotteryPrimaryBtnIcon');
             const primaryText = document.getElementById('lotteryPrimaryBtnText');
             const subRow = document.getElementById('lotterySubActionsRow');
             const redrawBtn = document.getElementById('lotteryRedrawSameBtn');
-            const coverBtn = document.getElementById('lotteryCoverBtn');
 
-            if (remainCount === 0 && showResult) {
-                if (primaryBtn) primaryBtn.className = 'btn-3d-party w-full min-h-[56px] px-4 rounded-2xl flex items-center justify-center gap-2';
-                if (primaryIcon) primaryIcon.textContent = '🔄';
-                if (primaryText) primaryText.textContent = '新しく全員分のくじを始める';
+            const showResult = Boolean(lott.currentResult) && !lott.isCurtainCovered;
+
+            if (!showResult) {
+                // 待機画面または伏せ渡し画面
+                if (capsuleView) capsuleView.classList.remove('hidden');
+                if (resultView) resultView.classList.add('hidden');
                 if (subRow) subRow.classList.add('hidden');
+
+                if (capsuleBtn) {
+                    applyCapsuleVisualTone(capsuleBtn, false);
+                }
+                if (latchIcon) {
+                    latchIcon.textContent = CAPSULE_LATCH_ICONS[lott.latchIconIndex % CAPSULE_LATCH_ICONS.length];
+                }
+
+                if (lott.isCurtainCovered && remain > 0) {
+                    if (standbyPill) standbyPill.textContent = `🙈 番号を伏せました！（残り ${remain}人）`;
+                    if (standbyHint) standbyHint.textContent = '次の人にスマホを渡してタップしてもらおう！';
+                    if (primaryBtn) primaryBtn.className = 'btn-3d-mint w-full min-h-[52px] px-4 rounded-2xl flex items-center justify-center gap-2';
+                    if (primaryIcon) primaryIcon.textContent = '🎰';
+                    if (primaryText) primaryText.textContent = '次の人がそのまま引く！';
+                } else if (remain === 0) {
+                    if (standbyPill) standbyPill.textContent = '🎉 全員分のくじ引きが完了しました！';
+                    if (standbyHint) standbyHint.textContent = 'もう一度引く場合は下のボタンでリセット！';
+                    if (primaryBtn) primaryBtn.className = 'btn-3d-party w-full min-h-[52px] px-4 rounded-2xl flex items-center justify-center gap-2';
+                    if (primaryIcon) primaryIcon.textContent = '🔄';
+                    if (primaryText) primaryText.textContent = '新しいくじ箱で最初から引く！';
+                } else {
+                    if (standbyPill) standbyPill.textContent = `全 ${total} 席 シャッフル準備OK！`;
+                    if (standbyHint) standbyHint.textContent = 'ボールまたは下のボタンをタップしてスタート！';
+                    if (primaryBtn) primaryBtn.className = 'btn-3d-mint w-full min-h-[52px] px-4 rounded-2xl flex items-center justify-center gap-2';
+                    if (primaryIcon) primaryIcon.textContent = '🎰';
+                    if (primaryText) primaryText.textContent = `1人目のくじを引く！（全${total}人）`;
+                }
             } else {
-                if (primaryBtn) primaryBtn.className = 'btn-3d-mint w-full min-h-[56px] px-4 rounded-2xl flex items-center justify-center gap-2';
-                if (primaryIcon) primaryIcon.textContent = '🎰';
-                const nextOrder = state.lottery.drawnCount + 1;
-                if (primaryText) {
-                    if (state.lottery.drawnCount === 0) {
-                        primaryText.textContent = `1人目のくじを引く！（全${totalToDraw}人）`;
+                // 結果チケット単体表示（席次は非表示）
+                const cur = lott.currentResult;
+                if (capsuleView) capsuleView.classList.add('hidden');
+                if (resultView) resultView.classList.remove('hidden');
+
+                const orderBadge = document.getElementById('ticketOrderBadge');
+                const remainBadge = document.getElementById('ticketRemainInlineBadge');
+                const doneBadge = document.getElementById('ticketAllDoneBadge');
+                if (orderBadge) orderBadge.textContent = `${cur.order}人目 / ${total}人`;
+                if (remainBadge) {
+                    remainBadge.textContent = `残り ${remain}人`;
+                    remainBadge.classList.toggle('hidden', remain === 0);
+                }
+                if (doneBadge) doneBadge.classList.toggle('hidden', remain > 0);
+
+                const frame = document.getElementById('lotteryTicketOuterFrame');
+                const stampEl = document.getElementById('ticketLuckyStamp');
+                const goldenBanner = document.getElementById('ticketGoldenBanner');
+                const topCaption = document.getElementById('ticketTopCaption');
+                const bigNum = document.getElementById('ticketBigSeatNum');
+                const suffix = document.getElementById('ticketSeatSuffix');
+                const miniAct = document.getElementById('ticketMiniAction');
+                const luckyHeader = document.getElementById('ticketLuckyHeader');
+                const luckyPoint = document.getElementById('ticketLuckyPoint');
+
+                if (frame) {
+                    if (cur.isGolden) {
+                        frame.className = 'relative w-full max-w-[360px] rounded-3xl px-3.5 py-3 golden-ticket-card animate-spring';
                     } else {
-                        primaryText.textContent = `次の人がそのまま引く！（${nextOrder}人目 / ${totalToDraw}）`;
+                        const theme = TICKET_NEON_THEMES[cur.themeIndex % TICKET_NEON_THEMES.length];
+                        frame.className = `relative w-full max-w-[360px] rounded-3xl px-3.5 py-3 border-2 transition-colors animate-spring ${theme.bg} ${theme.border} ${theme.shadow}`;
                     }
                 }
-                if (subRow) {
-                    subRow.classList.toggle('hidden', !showResult);
+
+                if (goldenBanner) goldenBanner.classList.toggle('hidden', !cur.isGolden);
+                if (stampEl) {
+                    stampEl.textContent = cur.stamp || '特等席!';
+                    stampEl.className = cur.isGolden
+                        ? 'lucky-stamp top-12 bg-yellow-300/25 text-yellow-200'
+                        : 'lucky-stamp top-2.5 bg-amber-400/20 text-amber-200';
                 }
-                if (redrawBtn) {
-                    redrawBtn.classList.toggle('opacity-45', remainCount === 0);
+                if (topCaption) {
+                    topCaption.textContent = cur.isGolden ? 'GOLDEN BALL TICKET' : 'YOUR SEAT NUMBER';
+                    topCaption.className = cur.isGolden
+                        ? 'font-num text-[11px] font-bold tracking-widest uppercase text-yellow-200'
+                        : 'font-num text-[11px] font-bold tracking-widest uppercase text-amber-200/90';
                 }
-                if (coverBtn) {
-                    coverBtn.classList.toggle('hidden', remainCount === 0);
+                if (bigNum) {
+                    bigNum.textContent = cur.seatNum;
+                    bigNum.className = cur.isGolden
+                        ? 'font-num text-[58px] min-[390px]:text-[64px] font-bold leading-none text-yellow-200 glow-amber'
+                        : 'font-num text-[58px] min-[390px]:text-[64px] font-bold leading-none text-white drop-shadow';
+                }
+                if (suffix) suffix.textContent = '番席';
+                if (miniAct) miniAct.textContent = cur.miniAction || '✌️ 着席したらお隣さんにピースで挨拶！';
+                if (luckyHeader) {
+                    luckyHeader.innerHTML = cur.isGolden
+                        ? '<span>👑</span><span>超ラッキーパーソン</span><span>👑</span>'
+                        : '<span>✦</span><span>ラッキーパーソン</span><span>✦</span>';
+                }
+                if (luckyPoint) luckyPoint.textContent = cur.luckyPoint || LUCKY_POINTS[0];
+
+                // 下部メインボタン（次の人がそのまま引く！ / 全員完了時は新しくリセット）
+                if (remain > 0) {
+                    if (primaryBtn) primaryBtn.className = 'btn-3d-mint w-full min-h-[52px] px-4 rounded-2xl flex items-center justify-center gap-2';
+                    if (primaryIcon) primaryIcon.textContent = '🎰';
+                    if (primaryText) primaryText.textContent = '次の人がそのまま引く！';
+                    if (subRow) subRow.classList.remove('hidden');
+                    if (redrawBtn) {
+                        redrawBtn.disabled = false;
+                        redrawBtn.classList.remove('opacity-45');
+                    }
+                } else {
+                    if (primaryBtn) primaryBtn.className = 'btn-3d-party w-full min-h-[52px] px-4 rounded-2xl flex items-center justify-center gap-2';
+                    if (primaryIcon) primaryIcon.textContent = '🔄';
+                    if (primaryText) primaryText.textContent = '新しいくじ箱で最初から引く！';
+                    if (subRow) subRow.classList.add('hidden');
                 }
             }
         }
 
+        // TAB 2: 対面ロングテーブル＆座席マップ描画
         function renderSeatsTab() {
             const hcEl = document.getElementById('seatsHeadcountNum');
-            const roundPill = document.getElementById('roundStatusPill');
-            const swapBanner = document.getElementById('swapGuideBanner');
-            const swapText = document.getElementById('swapGuideText');
-            const quickPanel = document.getElementById('quickMoveFinderPanel');
-            const quickScroller = document.getElementById('quickMoveChipsScroller');
-            const topicText = document.getElementById('talkTopicText');
-            const mainBtnIcon = document.getElementById('mainSekigaeBtnIcon');
-            const mainBtnLabel = document.getElementById('mainSekigaeBtnLabel');
-            const undoBtn = document.getElementById('undoSeatingBtn');
-
             if (hcEl) hcEl.textContent = state.headcount;
+
+            const roundPill = document.getElementById('roundStatusPill');
             if (roundPill) {
                 roundPill.textContent = state.roundCount === 0 ? '初期配置' : `席替え ${state.roundCount}回目`;
             }
 
-            // 2タップ入れ替えガイド
-            if (swapBanner) {
+            // 2タップ入れ替えバナー
+            const swapBanner = document.getElementById('swapGuideBanner');
+            const swapText = document.getElementById('swapGuideText');
+            if (swapBanner && swapText) {
                 if (swapSelectedSlotIndex !== null && state.slots[swapSelectedSlotIndex]) {
                     const sel = state.slots[swapSelectedSlotIndex];
-                    const label = sel.isBaggage ? '空席枠' : `${sel.seatNum}番席`;
-                    if (swapText) swapText.textContent = `🔄 「${label}」を選択中！入れ替え先をタップ`;
+                    const name = sel.isBaggage ? '👜 荷物・空席' : `${sel.seatNum}番席`;
+                    swapText.textContent = `🔄 「${name}」を選択中！入れ替え先をタップ`;
                     swapBanner.classList.remove('hidden');
                 } else {
                     swapBanner.classList.add('hidden');
@@ -3194,236 +3271,243 @@
             }
 
             // 席替え後の移動先ハイライト早見チップバー
-            const hasMoved = sHasMovedBefore(state.slots);
-            if (quickPanel && quickScroller) {
-                if (hasMoved) {
-                    quickPanel.classList.remove('hidden');
-                    const sortedPrev = state.slots
-                        .filter(s => !s.isBaggage && s.prevSeatNum !== null)
-                        .map(s => s.prevSeatNum)
-                        .sort((a, b) => a - b);
-
-                    quickScroller.innerHTML = sortedPrev.map(prevNum => `
-                        <button onclick="spotlightCurrentPersonMove(${prevNum})" class="shrink-0 px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-xs font-black text-craft-cream tap-pop">
-                            旧 <span class="font-num text-sm text-craft-amber">${prevNum}</span>番
+            const finderPanel = document.getElementById('quickMoveFinderPanel');
+            const scroller = document.getElementById('quickMoveChipsScroller');
+            if (finderPanel && scroller) {
+                if (state.roundCount > 0) {
+                    finderPanel.classList.remove('hidden');
+                    const movedList = [];
+                    state.slots.forEach((s, idx) => {
+                        if (!s.isBaggage && s.seatNum !== null) {
+                            movedList.push({
+                                slotIdx: idx,
+                                fromNum: s.prevSeatNum || s.seatNum,
+                                toNum: s.seatNum,
+                                locked: s.locked
+                            });
+                        }
+                    });
+                    movedList.sort((a, b) => a.fromNum - b.fromNum);
+                    scroller.innerHTML = movedList.map(item => `
+                        <button onclick="spotlightMovedSeat(${item.slotIdx})" class="shrink-0 px-3 py-1.5 rounded-xl ${spotlightSlotIndex === item.slotIdx ? 'bg-craft-amber text-slate-950 border-amber-200' : 'bg-white/10 text-craft-cream border-white/15'} border text-xs font-black tap-pop">
+                            旧${item.fromNum} ➔ ${item.toNum}番
                         </button>
                     `).join('');
                 } else {
-                    quickPanel.classList.add('hidden');
+                    finderPanel.classList.add('hidden');
                 }
             }
 
-            // 対面ロングテーブルの描画（「上座」「A卓」表記なし）
+            // 対面ロングテーブルのレンダリング（「上座」なし・デフォルトで卓名ラベルなし）
             const container = document.getElementById('tablesRenderContainer');
             if (container) {
                 const groups = splitSlotsIntoTableGroups(state.slots);
-                const drinksIcons = ['🍺', '🥂', '🍹', '🍶', '🥃', '🍋'];
-                const geroTileMotifs = ['◦─♨️─◦', '◦─✦─◦', '◦─🐸─◦', '◦─✦─◦'];
-
-                container.innerHTML = groups.map((group) => {
-                    const rowCount = Math.ceil(group.items.length / 2);
-                    let rowsHtml = '';
-
-                    for (let r = 0; r < rowCount; r++) {
-                        const leftSlot = group.items[r * 2];
-                        const rightSlot = group.items[r * 2 + 1];
-                        const leftIdx = group.startIndex + r * 2;
-                        const rightIdx = group.startIndex + r * 2 + 1;
-
-                        const centerMotif = state.showDrinks
-                            ? `<span class="text-sm leading-none">${drinksIcons[r % drinksIcons.length]}</span>`
-                            : `<span class="text-[11px] font-num font-bold text-amber-200/75 tracking-tighter">${geroTileMotifs[r % geroTileMotifs.length]}</span>`;
-
-                        rowsHtml += `
-                            <div class="grid grid-cols-[1fr_56px_1fr] items-stretch gap-2">
-                                ${renderSingleSeatCoasterHtml(leftSlot, leftIdx)}
-                                <div class="flex items-center justify-center">
-                                    ${centerMotif}
-                                </div>
-                                ${renderSingleSeatCoasterHtml(rightSlot, rightIdx)}
-                            </div>
-                        `;
-                    }
-
-                    const headerHtml = group.label
-                        ? `<div class="flex items-center justify-between px-1 pb-1">
-                               <span class="text-xs font-black text-amber-200">🪑 ${group.label}</span>
-                           </div>`
-                        : '';
-
-                    return `
-                        <div class="craft-panel rounded-3xl p-3 relative">
-                            ${headerHtml}
-                            <div class="relative">
-                                <!-- 中央ウォルナット木目ロング天板 -->
-                                <div class="walnut-tabletop absolute top-1 bottom-1 left-1/2 -translate-x-1/2 w-[54px] rounded-2xl pointer-events-none"></div>
-                                <div class="relative z-10 space-y-2">
-                                    ${rowsHtml}
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
+                container.innerHTML = groups.map(group => renderSingleFacingTableHtml(group)).join('');
             }
 
+            // トークお題
+            const topicText = document.getElementById('talkTopicText');
             if (topicText) {
                 topicText.textContent = TALK_TOPICS[state.talkTopicIndex % TALK_TOPICS.length];
             }
-            if (mainBtnIcon) {
-                mainBtnIcon.textContent = state.showDrinks ? '🍻' : '✨';
-            }
-            if (mainBtnLabel) {
-                mainBtnLabel.textContent = state.roundCount === 0
+
+            // 一斉席替えボタンの文言とUndo状態
+            const mainIcon = document.getElementById('mainSekigaeBtnIcon');
+            const mainLabel = document.getElementById('mainSekigaeBtnLabel');
+            if (mainIcon) mainIcon.textContent = state.showDrinks ? '🍻' : '✨';
+            if (mainLabel) {
+                mainLabel.textContent = state.roundCount === 0
                     ? '一斉で席決め！（全員シャッフル）'
-                    : '席替えシャッフル！（かぶり防止）';
+                    : `席替えシャッフル！（${state.roundCount + 1}回目）`;
             }
+
+            const undoBtn = document.getElementById('undoSeatingBtn');
             if (undoBtn) {
                 const canUndo = Boolean(state.undoSnapshot);
                 undoBtn.disabled = !canUndo;
-                undoBtn.classList.toggle('opacity-45', !canUndo);
-                undoBtn.classList.toggle('text-slate-400', !canUndo);
-                undoBtn.classList.toggle('text-craft-cream', canUndo);
+                undoBtn.className = canUndo
+                    ? 'min-h-[44px] px-2 rounded-xl bg-white/10 border border-white/20 text-xs font-black text-craft-cream flex items-center justify-center gap-1 tap-pop'
+                    : 'min-h-[44px] px-2 rounded-xl bg-white/5 border border-white/15 text-xs font-black text-slate-400 opacity-45 flex items-center justify-center gap-1';
             }
         }
 
-        function renderSingleSeatCoasterHtml(slot, slotIndex) {
-            if (!slot) return '<div></div>';
-            const isSelected = swapSelectedSlotIndex === slotIndex;
-            const isSpotlight = spotlightSlotIndex === slotIndex;
+        // 1つの対面ロングテーブル（左列──木目天板──右列）のHTMLを生成
+        function renderSingleFacingTableHtml(group) {
+            const items = group.items;
+            const rowCount = Math.ceil(items.length / 2);
+            const leftCards = [];
+            const rightCards = [];
+            const centerOrnaments = [];
 
-            if (slot.isBaggage) {
-                return `
-                    <div id="seat-coaster-${slotIndex}" onclick="handleSeatCardTap(${slotIndex})"
-                         class="seat-coaster ${isSelected ? 'is-swap-selected' : ''} rounded-2xl px-2.5 py-3 border-dashed border-white/20 bg-slate-900/45 flex flex-col items-center justify-center text-center cursor-pointer min-h-[68px]">
-                        <span class="text-base leading-none">👜</span>
-                        <span class="text-xs font-bold text-slate-400 mt-1">荷物・空席</span>
+            const geroMarks = ['♨️', '✦', '🐸', '✦'];
+            const drinkMarks = ['🍻', '🥟', '🍋', '🍢'];
+
+            for (let r = 0; r < rowCount; r++) {
+                const leftIdx = group.startIndex + r * 2;
+                const rightIdx = group.startIndex + r * 2 + 1;
+                leftCards.push(renderSeatCoasterHtml(items[r * 2], leftIdx));
+                rightCards.push(items[r * 2 + 1] ? renderSeatCoasterHtml(items[r * 2 + 1], rightIdx) : '<div></div>');
+
+                const centerSymbol = state.showDrinks
+                    ? drinkMarks[r % drinkMarks.length]
+                    : geroMarks[r % geroMarks.length];
+
+                centerOrnaments.push(`
+                    <div class="flex-1 flex items-center justify-center min-h-[76px]">
+                        <div class="flex items-center gap-0.5 text-[11px] font-bold text-amber-200/70 select-none">
+                            <span>◦</span>
+                            <span class="w-2.5 border-t border-amber-300/40"></span>
+                            <span class="text-sm leading-none">${centerSymbol}</span>
+                            <span class="w-2.5 border-t border-amber-300/40"></span>
+                            <span>◦</span>
+                        </div>
                     </div>
-                `;
+                `);
             }
 
-            const dotColor = SEAT_ACCENT_COLORS[(slot.seatNum - 1) % SEAT_ACCENT_COLORS.length];
-            const hasPrev = slot.prevSeatNum !== null;
-            const subBadgeHtml = slot.locked
-                ? `<span class="inline-block px-2 py-0.5 rounded-md bg-amber-400/20 text-[11px] font-black text-amber-200">👑 固定席</span>`
-                : hasPrev
-                    ? `<span class="inline-block px-2 py-0.5 rounded-md bg-craft-mint/20 border border-craft-mint/40 text-xs font-black text-craft-mint">旧 ${slot.prevSeatNum}番 ➔</span>`
-                    : `<span class="inline-block text-xs font-bold text-slate-300">座席 ${slot.seatNum}</span>`;
+            const labelHtml = group.label
+                ? `<div class="mb-2 flex items-center justify-between px-1">
+                       <span class="px-2.5 py-0.5 rounded-lg bg-white/10 border border-white/15 text-xs font-black text-amber-200">${group.label}</span>
+                       <span class="text-xs font-bold text-slate-400">対面ボックス席</span>
+                   </div>`
+                : '';
 
             return `
-                <div id="seat-coaster-${slotIndex}" onclick="handleSeatCardTap(${slotIndex})"
-                     class="seat-coaster ${slot.locked ? 'is-locked' : ''} ${isSelected ? 'is-swap-selected' : ''} ${isSpotlight ? 'is-spotlight' : ''} rounded-2xl px-2.5 py-2.5 flex flex-col justify-between cursor-pointer min-h-[70px]">
-                    <div class="flex items-center justify-between gap-1">
-                        <div class="flex items-baseline gap-1">
-                            <span class="w-2.5 h-2.5 rounded-full shrink-0 self-center" style="background:${dotColor}"></span>
-                            <span class="font-num text-2xl font-bold text-craft-cream leading-none">${slot.seatNum}</span>
-                            <span class="text-xs font-black text-slate-300">番</span>
+                <div class="craft-panel rounded-3xl p-3">
+                    ${labelHtml}
+                    <div class="grid grid-cols-[1fr_66px_1fr] gap-2 items-stretch">
+                        <div class="flex flex-col gap-2">
+                            ${leftCards.join('')}
                         </div>
-                        <button onclick="togglePinSeat(event, ${slotIndex})" aria-label="席を固定する"
-                                class="w-7 h-7 rounded-lg ${slot.locked ? 'bg-amber-400/30 text-amber-200' : 'bg-white/5 text-slate-500'} flex items-center justify-center text-xs tap-pop">
-                            👑
-                        </button>
-                    </div>
-                    <div class="mt-1.5">
-                        ${subBadgeHtml}
+                        <div class="walnut-tabletop rounded-2xl flex flex-col justify-around py-1 px-0.5">
+                            ${centerOrnaments.join('')}
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            ${rightCards.join('')}
+                        </div>
                     </div>
                 </div>
             `;
         }
 
-        function renderTimerWidgets() {
-            const rem = state.timer.remainingSeconds;
-            const preset = Math.max(1, state.timer.presetSeconds || 1800);
-            const clockStr = formatMMSS(rem);
+        // 各座席コースターカードのHTMLを生成
+        function renderSeatCoasterHtml(slot, slotIndex) {
+            if (!slot) return '<div></div>';
 
-            // ヘッダーピル（タイマー稼働中のみ表示）
-            const headerPill = document.getElementById('headerTimerPill');
-            const headerText = document.getElementById('headerTimerText');
-            if (headerPill) {
-                headerPill.classList.toggle('hidden', !state.timer.isRunning);
-                headerPill.classList.toggle('flex', state.timer.isRunning);
+            const isSelected = swapSelectedSlotIndex === slotIndex;
+            const isSpot = spotlightSlotIndex === slotIndex;
+            const extraClasses = [
+                slot.locked ? 'is-locked' : '',
+                isSelected ? 'is-swap-selected' : '',
+                isSpot ? 'is-spotlight' : ''
+            ].filter(Boolean).join(' ');
+
+            if (slot.isBaggage) {
+                return `
+                    <div id="seatCard-${slotIndex}" onclick="handleSeatCardTap(${slotIndex})" class="seat-coaster ${extraClasses} rounded-2xl px-2.5 py-2.5 min-h-[78px] flex flex-col items-center justify-center text-center cursor-pointer border-dashed border-white/20 opacity-85">
+                        <span class="text-lg leading-none">👜</span>
+                        <span class="text-xs font-black text-slate-300 mt-1">荷物・空席</span>
+                    </div>
+                `;
             }
-            if (headerText) headerText.textContent = clockStr;
 
-            // タイマータブ本体
+            const accentColor = SEAT_ACCENT_COLORS[(slot.seatNum - 1) % SEAT_ACCENT_COLORS.length];
+            const showMoveBadge = state.roundCount > 0 && slot.prevSeatNum && !slot.locked;
+
+            return `
+                <div id="seatCard-${slotIndex}" onclick="handleSeatCardTap(${slotIndex})" class="seat-coaster ${extraClasses} rounded-2xl px-2.5 py-2 min-h-[78px] flex flex-col justify-between cursor-pointer">
+                    <div class="flex items-center justify-between gap-1">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${accentColor}; box-shadow: 0 0 8px ${accentColor};"></span>
+                            <span class="font-num text-xl font-bold text-craft-cream leading-none">${slot.seatNum}<span class="text-xs font-body font-black text-slate-300 ml-0.5">番</span></span>
+                        </div>
+                        <button onclick="toggleSeatLock(event, ${slotIndex})" aria-label="この席を固定または解除" class="w-7 h-7 rounded-lg ${slot.locked ? 'bg-craft-amber text-slate-950' : 'bg-white/10 text-slate-400'} flex items-center justify-center text-xs tap-pop shrink-0">
+                            👑
+                        </button>
+                    </div>
+
+                    <div class="mt-1.5">
+                        ${showMoveBadge
+                            ? `<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-craft-amber/20 border border-craft-amber/45 text-xs font-black text-amber-200">
+                                   <span>旧${slot.prevSeatNum}番</span>
+                                   <span>➔</span>
+                                   <span class="text-craft-mint">ここ</span>
+                               </div>`
+                            : (slot.locked
+                                ? `<div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-400/20 text-xs font-black text-amber-200">👑 固定席</div>`
+                                : `<div class="text-xs font-bold text-slate-400">タップで入替</div>`
+                            )
+                        }
+                    </div>
+                </div>
+            `;
+        }
+
+        // TAB 3: タイマー＆席番号ミニルーレット描画
+        function renderTimerTab() {
+            const t = state.timer;
             const badge = document.getElementById('timerStateBadge');
-            const ring = document.getElementById('timerRingProgressCircle');
+            const clock = document.getElementById('timerClockDisplay');
+            const hint = document.getElementById('timerTotalHint');
             const centerIcon = document.getElementById('timerCenterIcon');
-            const clockEl = document.getElementById('timerClockDisplay');
-            const hintEl = document.getElementById('timerTotalHint');
+            const ring = document.getElementById('timerRingProgressCircle');
             const toggleIcon = document.getElementById('timerToggleIcon');
             const toggleLabel = document.getElementById('timerToggleLabel');
 
             if (badge) {
-                badge.textContent = state.timer.isRunning ? 'カウント中' : '待機中';
-                badge.className = state.timer.isRunning
-                    ? 'px-3 py-1 rounded-full bg-craft-mint/20 border border-craft-mint/50 text-xs font-black text-craft-mint shrink-0'
-                    : 'px-3 py-1 rounded-full bg-white/10 text-xs font-black text-slate-300 shrink-0';
+                if (t.isRunning) {
+                    badge.textContent = 'カウント中';
+                    badge.className = 'px-3 py-1 rounded-full bg-craft-mint/20 border border-craft-mint/50 text-xs font-black text-craft-mint shrink-0';
+                } else if (t.remainingSeconds === 0) {
+                    badge.textContent = '終了！';
+                    badge.className = 'px-3 py-1 rounded-full bg-craft-amber/25 border border-craft-amber/60 text-xs font-black text-craft-amber shrink-0';
+                } else {
+                    badge.textContent = '待機中';
+                    badge.className = 'px-3 py-1 rounded-full bg-white/10 text-xs font-black text-slate-300 shrink-0';
+                }
             }
+
+            if (clock) clock.textContent = formatClockSeconds(t.remainingSeconds);
+            if (hint) hint.textContent = `SET ${formatClockSeconds(t.presetSeconds)}`;
+            if (centerIcon) centerIcon.textContent = state.showDrinks ? '🍻' : (t.isRunning ? '⏱️' : '⏳');
+
             if (ring) {
                 const circumference = 427.26;
-                const ratio = Math.min(1, Math.max(0, rem / preset));
+                const ratio = t.presetSeconds > 0 ? Math.max(0, Math.min(1, t.remainingSeconds / t.presetSeconds)) : 0;
                 ring.style.strokeDashoffset = String(circumference * (1 - ratio));
             }
-            if (centerIcon) {
-                centerIcon.textContent = state.showDrinks ? '🍺' : (state.timer.isRunning ? '♨️' : '⏳');
-            }
-            if (clockEl) clockEl.textContent = clockStr;
-            if (hintEl) hintEl.textContent = `SET ${formatMMSS(preset)}`;
-            if (toggleIcon) toggleIcon.textContent = state.timer.isRunning ? '⏸️' : '▶️';
-            if (toggleLabel) toggleLabel.textContent = state.timer.isRunning ? '一時停止する' : 'タイマースタート';
-        }
 
-        function renderRouletteSection() {
-            const themes = getCurrentRouletteThemes();
-            const badge = document.getElementById('rouletteThemeBadge');
-            if (badge) {
-                badge.textContent = themes[state.rouletteThemeIndex % themes.length];
+            if (toggleIcon) toggleIcon.textContent = t.isRunning ? '⏸️' : '▶️';
+            if (toggleLabel) toggleLabel.textContent = t.isRunning ? '一時停止' : 'タイマースタート';
+
+            const themes = getActiveRouletteThemes();
+            const themeBadge = document.getElementById('rouletteThemeBadge');
+            if (themeBadge) {
+                themeBadge.textContent = themes[state.rouletteThemeIndex % themes.length];
             }
         }
 
+        // TAB 4: 設定タブ描画
         function renderSettingsTab() {
-            // 画面スリープ防止トグル
-            const awakePill = document.getElementById('keepAwakeStatePill');
-            const awakeBtn = document.getElementById('keepAwakeSwitchBtn');
-            const awakeKnob = document.getElementById('keepAwakeKnob');
-            const isAwakeOn = Boolean(keepScreenAwakeEnabled && wakeLockSentinel && !wakeLockSentinel.released);
-
-            if (awakePill) {
-                awakePill.textContent = isAwakeOn ? 'ON' : 'OFF';
-                awakePill.className = isAwakeOn
-                    ? 'px-2 py-0.5 rounded bg-craft-mint/25 text-xs font-num font-bold text-craft-mint'
-                    : 'px-2 py-0.5 rounded bg-white/10 text-xs font-num font-bold text-slate-400';
-            }
-            if (awakeBtn) {
-                awakeBtn.setAttribute('aria-checked', String(isAwakeOn));
-                awakeBtn.className = isAwakeOn
-                    ? 'w-12 h-7 rounded-full bg-craft-mint p-1 transition-colors flex items-center shrink-0'
-                    : 'w-12 h-7 rounded-full bg-white/15 p-1 transition-colors flex items-center shrink-0';
-            }
-            if (awakeKnob) {
-                awakeKnob.style.transform = isAwakeOn ? 'translateX(20px)' : 'translateX(0px)';
-            }
-
-            // 人数プリセットボタン群
             const hcBadge = document.getElementById('settingsHeadcountBadge');
-            const presetsGrid = document.getElementById('headcountPresetsGrid');
-            const extraText = document.getElementById('extraBaggageCountText');
-
             if (hcBadge) hcBadge.textContent = `現在 ${state.headcount}人`;
-            if (extraText) extraText.textContent = state.extraBaggage;
+
+            const presetsGrid = document.getElementById('headcountPresetsGrid');
             if (presetsGrid) {
                 presetsGrid.innerHTML = HEADCOUNT_PRESETS.map(num => {
                     const active = state.headcount === num;
                     return `
-                        <button onclick="setExactHeadcount(${num})"
-                                class="py-2.5 rounded-xl font-num text-sm font-bold border tap-pop ${active ? 'bg-craft-amber text-slate-950 border-amber-200' : 'bg-white/5 text-slate-200 border-white/15'}">
+                        <button onclick="setExactHeadcount(${num})" class="py-2.5 rounded-xl font-num text-sm font-bold border tap-pop ${active ? 'bg-craft-amber text-slate-950 border-amber-200' : 'bg-white/5 text-slate-200 border-white/15'}">
                             ${num}人
                         </button>
                     `;
                 }).join('');
             }
 
-            // フォントムードボタン
+            const bagEl = document.getElementById('extraBaggageCountText');
+            if (bagEl) bagEl.textContent = state.extraBaggage;
+
+            // フォントボタンのアクティブ強調
             ['pop', 'retro', 'bold'].forEach(m => {
                 const btn = document.getElementById(`fontMoodBtn-${m}`);
                 if (!btn) return;
@@ -3433,111 +3517,100 @@
                     : 'py-2.5 rounded-xl text-sm font-black border bg-white/5 text-slate-200 border-white/15 tap-pop';
             });
 
-            // 飲み物表示スイッチ（デフォルトOFF）
-            const drinksPill = document.getElementById('drinksStatePill');
-            const drinksBtn = document.getElementById('showDrinksSwitchBtn');
-            const drinksKnob = document.getElementById('showDrinksKnob');
-            if (drinksPill) {
-                drinksPill.textContent = state.showDrinks ? 'ON' : 'OFF';
-                drinksPill.className = state.showDrinks
-                    ? 'px-2 py-0.5 rounded bg-craft-amber/25 text-xs font-num font-bold text-craft-amber'
-                    : 'px-2 py-0.5 rounded bg-white/10 text-xs font-num font-bold text-slate-400';
-            }
-            if (drinksBtn) {
-                drinksBtn.setAttribute('aria-checked', String(state.showDrinks));
-                drinksBtn.className = state.showDrinks
-                    ? 'w-12 h-7 rounded-full bg-craft-amber p-1 transition-colors flex items-center shrink-0'
-                    : 'w-12 h-7 rounded-full bg-white/15 p-1 transition-colors flex items-center shrink-0';
-            }
-            if (drinksKnob) {
-                drinksKnob.style.transform = state.showDrinks ? 'translateX(20px)' : 'translateX(0px)';
-            }
+            // スイッチ描画ヘルパー
+            const updateSwitch = (btnId, knobId, isOn, pillId = null) => {
+                const btn = document.getElementById(btnId);
+                const knob = document.getElementById(knobId);
+                if (btn) {
+                    btn.setAttribute('aria-checked', String(isOn));
+                    btn.className = isOn
+                        ? 'w-12 h-7 rounded-full bg-craft-mint p-1 transition-colors flex items-center shrink-0'
+                        : 'w-12 h-7 rounded-full bg-white/15 p-1 transition-colors flex items-center shrink-0';
+                }
+                if (knob) {
+                    knob.style.transform = isOn ? 'translateX(20px)' : 'translateX(0px)';
+                }
+                if (pillId) {
+                    const pill = document.getElementById(pillId);
+                    if (pill) {
+                        pill.textContent = isOn ? 'ON' : 'OFF';
+                        pill.className = isOn
+                            ? 'px-2 py-0.5 rounded bg-craft-mint/20 text-xs font-num font-bold text-craft-mint'
+                            : 'px-2 py-0.5 rounded bg-white/10 text-xs font-num font-bold text-slate-400';
+                    }
+                }
+            };
 
-            // 複数テーブル分割スイッチ（デフォルトOFF）
-            const multiBtn = document.getElementById('multiTableSwitchBtn');
-            const multiKnob = document.getElementById('multiTableKnob');
+            updateSwitch('showDrinksSwitchBtn', 'showDrinksKnob', state.showDrinks, 'drinksStatePill');
+            updateSwitch('multiTableSwitchBtn', 'multiTableKnob', state.multiTableMode);
+            updateSwitch('keepAwakeSwitchBtn', 'keepAwakeKnob', keepScreenAwakeEnabled, 'keepAwakeStatePill');
+
             const multiSub = document.getElementById('multiTableSubPanel');
-            if (multiBtn) {
-                multiBtn.setAttribute('aria-checked', String(state.multiTableMode));
-                multiBtn.className = state.multiTableMode
-                    ? 'w-12 h-7 rounded-full bg-craft-amber p-1 transition-colors flex items-center shrink-0'
-                    : 'w-12 h-7 rounded-full bg-white/15 p-1 transition-colors flex items-center shrink-0';
-            }
-            if (multiKnob) {
-                multiKnob.style.transform = state.multiTableMode ? 'translateX(20px)' : 'translateX(0px)';
-            }
-            if (multiSub) {
-                multiSub.classList.toggle('hidden', !state.multiTableMode);
-            }
+            if (multiSub) multiSub.classList.toggle('hidden', !state.multiTableMode);
+
             [4, 6, 8].forEach(u => {
-                const capBtn = document.getElementById(`capUnitBtn-${u}`);
-                if (!capBtn) return;
+                const btn = document.getElementById(`capUnitBtn-${u}`);
+                if (!btn) return;
                 const active = state.tableCapacityUnit === u;
-                capBtn.className = active
+                btn.className = active
                     ? 'px-3.5 py-1.5 rounded-xl text-sm font-num font-bold border bg-craft-amber text-slate-950 border-amber-200 tap-pop'
                     : 'px-3.5 py-1.5 rounded-xl text-sm font-num font-bold border bg-white/5 text-slate-200 border-white/15 tap-pop';
             });
 
-            // 全体初期化ボタンの通常ラベル復帰
-            const resetBtn = document.getElementById('fullResetAppBtn');
-            if (resetBtn && !fullResetConfirmPending) {
-                resetBtn.textContent = '🗑️ アプリを初期状態（8人）にリセット';
-                resetBtn.classList.remove('bg-rose-600/35', 'border-rose-300');
+            if (!fullResetConfirmPending) {
+                const resetBtn = document.getElementById('fullResetAppBtn');
+                if (resetBtn) {
+                    resetBtn.textContent = '🗑️ アプリを初期状態（8人）にリセット';
+                    resetBtn.className = 'w-full min-h-[48px] rounded-2xl bg-rose-500/15 border border-rose-400/35 text-sm font-black text-rose-200 tap-pop';
+                }
             }
         }
 
-        function renderAll() {
-            renderHeaderAndNav();
-            renderLotteryTab();
-            renderSeatsTab();
-            renderTimerWidgets();
-            renderRouletteSection();
-            renderSettingsTab();
+        // 公開URLのサブディレクトリでもホーム画面追加が崩れない動的マニフェスト登録
+        function registerDynamicPwaManifest() {
+            try {
+                const manifest = {
+                    name: '席ガチャアプリ',
+                    short_name: '席ガチャアプリ',
+                    description: '氏名入力不要！人数だけで即スタートできるスマホ席決め＆連続くじ引きアプリ',
+                    start_url: window.location.href,
+                    display: 'standalone',
+                    background_color: '#0E121E',
+                    theme_color: '#0E121E'
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('link');
+                link.rel = 'manifest';
+                link.href = url;
+                document.head.appendChild(link);
+            } catch (err) {
+                // Blob非対応環境ではスキップ
+            }
         }
 
         // =========================================================================
-        // ライフサイクルイベント（スリープ復帰時のタイマー＆WakeLock同期・PWA対応）
+        // 初期化 ＆ スリープ復帰イベント登録
         // =========================================================================
-        document.addEventListener('visibilitychange', async () => {
-            if (document.visibilityState === 'visible') {
-                // スリープ復帰時にタイマー残り時間を実時間で即時同期
-                if (state && state.timer.isRunning && state.timer.endTimestamp) {
-                    const remain = Math.max(0, Math.ceil((state.timer.endTimestamp - Date.now()) / 1000));
-                    state.timer.remainingSeconds = remain;
-                    renderTimerWidgets();
-                    if (remain <= 0) {
-                        state.timer.isRunning = false;
-                        state.timer.endTimestamp = null;
-                        if (timerIntervalId) {
-                            clearInterval(timerIntervalId);
-                            timerIntervalId = null;
-                        }
-                        saveState();
-                        triggerTimerAlarmPopup();
-                    }
-                }
-                // Wake Lock がON設定なら再取得
-                if (keepScreenAwakeEnabled && ('wakeLock' in navigator) && (!wakeLockSentinel || wakeLockSentinel.released)) {
-                    try {
-                        wakeLockSentinel = await navigator.wakeLock.request('screen');
-                        renderSettingsTab();
-                    } catch (e) {
-                        // 再取得不可時は静かに無視
-                    }
-                }
-            }
-        });
-
-        // 起動初期化
-        window.addEventListener('DOMContentLoaded', () => {
-            setupDynamicPwaManifest();
+        window.onload = function () {
             loadState();
-            applyBodyFontMood();
+            registerDynamicPwaManifest();
+            renderAll();
+
             if (state.timer.isRunning && state.timer.endTimestamp) {
                 startTimerIntervalLoop();
+                syncTimerFromWallClock();
             }
-            renderAll();
-        });
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    syncTimerFromWallClock();
+                    if (keepScreenAwakeEnabled && !wakeLockSentinel) {
+                        requestWakeLockSafe();
+                    }
+                }
+            });
+        };
     </script>
 </body>
 </html>
