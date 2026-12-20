@@ -276,17 +276,16 @@
                 rgba(255, 230, 105, 0.55) 25deg,
                 rgba(255, 215, 0, 0.0) 55deg,
                 rgba(255, 230, 105, 0.5) 95deg,
-        /* 1/20 黄金のボール抽選中の溜め＆輝き演出（ボール表示のみを強調・見切れ防止） */
-        .capsule-golden-charge {
-            animation: goldenChargeRattle 0.12s ease-in-out infinite;
-            filter: drop-shadow(0 0 28px rgba(255, 220, 40, 0.98)) !important;
-        }
-        @keyframes goldenChargeRattle {
-            0% { transform: translate(0, 0) rotate(0deg) scale(1.03); }
-            25% { transform: translate(-6px, 2px) rotate(-8deg) scale(1.06); }
-            50% { transform: translate(6px, -3px) rotate(8deg) scale(1.08); }
-            75% { transform: translate(-5px, -2px) rotate(-7deg) scale(1.06); }
-            100% { transform: translate(4px, 2px) rotate(7deg) scale(1.04); }
+                rgba(255, 215, 0, 0.0) 130deg,
+                rgba(255, 230, 105, 0.55) 175deg,
+                rgba(255, 215, 0, 0.0) 215deg,
+                rgba(255, 230, 105, 0.5) 265deg,
+                rgba(255, 215, 0, 0.0) 305deg,
+                rgba(255, 230, 105, 0.55) 340deg,
+                rgba(255, 215, 0, 0.0) 360deg
+            );
+            animation: spinHalo 4.5s linear infinite;
+            pointer-events: none;
         }
         @keyframes spinHalo {
             from { transform: rotate(0deg) scale(1); }
@@ -412,6 +411,8 @@
             border: 2px solid currentColor;
             font-weight: 900;
             font-size: 11px;
+            line-height: 1.25;
+            white-space: nowrap;
             letter-spacing: 0.04em;
             transform: rotate(11deg);
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28), inset 0 0 0 1.5px rgba(255, 255, 255, 0.22);
@@ -456,24 +457,17 @@
             100% { transform: translate(4px, 2px) rotate(6deg) scale(1.04); }
         }
 
-        /* 1/20 黄金のボール抽選中の溜め＆輝き演出（ボール表示のみを強調） */
+        /* 1/20 黄金のボール抽選中の溜め＆輝き演出（ボール表示のみを強調・見切れ防止） */
         .capsule-golden-charge {
             animation: goldenChargeRattle 0.12s ease-in-out infinite;
-            filter: drop-shadow(0 0 30px rgba(255, 220, 40, 0.98)) !important;
+            filter: drop-shadow(0 0 28px rgba(255, 220, 40, 0.98)) !important;
         }
         @keyframes goldenChargeRattle {
-            0% { transform: translate(0, 0) rotate(0deg) scale(1.06); }
-            25% { transform: translate(-6px, 2px) rotate(-9deg) scale(1.11); }
-            50% { transform: translate(6px, -3px) rotate(9deg) scale(1.14); }
-            75% { transform: translate(-5px, -2px) rotate(-7deg) scale(1.10); }
-            100% { transform: translate(4px, 2px) rotate(7deg) scale(1.08); }
-        }
-        @keyframes goldenChargeRattle {
-            0% { transform: translate(0, 0) rotate(0deg) scale(1.12); }
-            25% { transform: translate(-7px, 3px) rotate(-10deg) scale(1.17); }
-            50% { transform: translate(7px, -4px) rotate(10deg) scale(1.20); }
-            75% { transform: translate(-6px, -3px) rotate(-8deg) scale(1.16); }
-            100% { transform: translate(5px, 3px) rotate(8deg) scale(1.14); }
+            0% { transform: translate(0, 0) rotate(0deg) scale(1.03); }
+            25% { transform: translate(-6px, 2px) rotate(-8deg) scale(1.06); }
+            50% { transform: translate(6px, -3px) rotate(8deg) scale(1.08); }
+            75% { transform: translate(-5px, -2px) rotate(-7deg) scale(1.06); }
+            100% { transform: translate(4px, 2px) rotate(7deg) scale(1.04); }
         }
 
         .capsule-opened .capsule-top {
@@ -525,23 +519,37 @@
             box-shadow: 0 0 32px rgba(255, 208, 0, 0.55), inset 0 0 22px rgba(255, 224, 102, 0.25);
         }
         /* レア当選時は上部バナー分の高さを吸収してスマホ1画面に見切れず収める */
+        .golden-ticket-card #ticketGoldenBanner {
+            margin-bottom: 0.25rem;
+            padding: 0.2rem 0.65rem;
+            font-size: 11px;
+            line-height: 1.3;
+        }
+        .golden-ticket-card #ticketSeatRow {
+            margin-top: 0;
+            margin-bottom: 0.125rem;
+        }
         .golden-ticket-card #ticketBigSeatNum {
             font-size: 50px;
         }
         .golden-ticket-card #ticketSeatSuffix {
             font-size: 1.35rem;
         }
+        .golden-ticket-card #ticketMiniAction {
+            padding: 0.2rem 0.6rem;
+            font-size: 11px;
+            line-height: 1.3;
+        }
         .golden-ticket-card #ticketDivider {
             margin-top: 0.35rem;
             margin-bottom: 0.35rem;
         }
         .golden-ticket-card #ticketLuckyBox {
-            padding-top: 0.35rem;
-            padding-bottom: 0.35rem;
+            padding: 0.35rem 0.625rem;
         }
         .golden-ticket-card #ticketLuckyPoint {
-            font-size: 13.5px;
-            line-height: 1.3;
+            font-size: 13px;
+            line-height: 1.35;
         }
         .golden-ticket-card::before {
             content: '';
@@ -566,34 +574,6 @@
             100% { transform: translateX(38%) rotate(8deg); }
         }
 
-        /* レア（黄金チケット）表示時：バナー分の高さを吸収してスマホ1画面にすっきり収める調整 */
-        .golden-ticket-card #ticketGoldenBanner {
-            margin-bottom: 0.25rem;
-            padding: 0.2rem 0.65rem;
-            font-size: 11px;
-            line-height: 1.3;
-        }
-        .golden-ticket-card #ticketSeatRow {
-            margin-top: 0;
-            margin-bottom: 0.125rem;
-        }
-        .golden-ticket-card #ticketMiniAction {
-            padding: 0.2rem 0.6rem;
-            font-size: 11px;
-            line-height: 1.3;
-        }
-        .golden-ticket-card #ticketDivider {
-            margin-top: 0.375rem;
-            margin-bottom: 0.375rem;
-        }
-        .golden-ticket-card #ticketLuckyBox {
-            padding: 0.375rem 0.625rem;
-        }
-        .golden-ticket-card #ticketLuckyPoint {
-            font-size: 13px;
-            line-height: 1.35;
-        }
-
         /* ==================== 紙吹雪＆スパークル演出レイヤー ==================== */
         .fx-overlay {
             position: absolute;
@@ -605,7 +585,26 @@
         .fx-piece {
             position: absolute;
             top: -18px;
-            animation: confettiDrop linear forwards;
+            pointer-events: none;
+            will-change: transform, opacity;
+            animation: confettiDrop linear both;
+        }
+        @keyframes confettiDrop {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            85% { opacity: 1; }
+            100% { transform: translateY(95vh) rotate(620deg); opacity: 0; }
+        }
+        .fx-riser {
+            position: absolute;
+            bottom: 64px;
+            pointer-events: none;
+            will-change: transform, opacity;
+            animation: floatUpParticle ease-out both;
+        }
+        @keyframes floatUpParticle {
+            0% { transform: translateY(0) scale(0.6); opacity: 0; }
+            20% { opacity: 0.95; }
+            100% { transform: translateY(-75vh) scale(1.25); opacity: 0; }
         }
         @keyframes confettiDrop {
             0% { transform: translateY(0) rotate(0deg); opacity: 1; }
@@ -685,7 +684,7 @@
     <div class="phone-shell" id="appShell">
 
         <!-- パーティクル（紙吹雪・スパークル・泡）レイヤー -->
-        <div id="fxLayer" class="fx-overlay"></div>
+        <div id="fxLayer" class="fx-overlay pointer-events-none absolute inset-0 overflow-hidden z-[70]"></div>
 
         <!-- ==================== 上部ヘッダー ==================== -->
         <header class="shrink-0 px-3.5 top-header-safe pb-2 bg-[#101422]/95 backdrop-blur-xl border-b border-white/10 z-30">
@@ -1846,78 +1845,6 @@
             renderLotteryTab();
         }
 
-        // 「前の人」に該当する履歴エントリを取得（伏せ渡し中は直前の人、結果表示中は1つ前の人）
-        function getPreviousPersonEntry() {
-            const history = Array.isArray(state.lottery.history) ? state.lottery.history : [];
-            if (history.length === 0) return null;
-            const showingCurrent = Boolean(state.lottery.currentResult) && !state.lottery.isCurtainCovered;
-            if (showingCurrent) {
-                return history.length >= 2 ? history[history.length - 2] : null;
-            }
-            return history[history.length - 1];
-        }
-
-        // 前の人の番号確認モーダルを開く
-        function openPrevHistoryModal() {
-            if (isLotteryAnimating) return;
-            playSoundEffect('tap');
-
-            const prevEntry = getPreviousPersonEntry();
-            if (!prevEntry) {
-                const msg = state.lottery.drawnCount === 1
-                    ? 'ℹ️ まだ1人目の表示中です（前の人はいません）'
-                    : 'ℹ️ まだ前の人の抽選履歴がありません';
-                showToast(msg);
-                return;
-            }
-
-            const orderLabel = document.getElementById('prevPersonOrderLabel');
-            const seatNumEl = document.getElementById('prevPersonSeatNum');
-            const goldenTag = document.getElementById('prevPersonGoldenTag');
-            const mainCard = document.getElementById('prevMainCard');
-            const listWrap = document.getElementById('prevHistoryListWrap');
-            const listEl = document.getElementById('prevHistoryList');
-
-            if (orderLabel) orderLabel.textContent = `前の人（${prevEntry.order}人目）`;
-            if (seatNumEl) seatNumEl.textContent = prevEntry.seatNum;
-            if (goldenTag) goldenTag.classList.toggle('hidden', !prevEntry.isGolden);
-            if (mainCard) {
-                mainCard.className = prevEntry.isGolden
-                    ? 'rounded-2xl golden-ticket-card px-3.5 py-4 text-center space-y-1'
-                    : 'rounded-2xl bg-sky-950/70 border-2 border-sky-400/60 px-3.5 py-4 text-center space-y-1';
-            }
-
-            const history = Array.isArray(state.lottery.history) ? state.lottery.history : [];
-            const showingCurrent = Boolean(state.lottery.currentResult) && !state.lottery.isCurtainCovered;
-            const pastEntries = showingCurrent ? history.slice(0, -1) : history.slice();
-
-            if (listWrap && listEl) {
-                if (pastEntries.length >= 2) {
-                    listWrap.classList.remove('hidden');
-                    listEl.innerHTML = pastEntries.slice().reverse().map((item, idx) => `
-                        <div class="flex items-center justify-between px-3 py-1.5 rounded-xl ${idx === 0 ? 'bg-sky-400/15 border border-sky-300/35' : 'bg-white/5 border border-white/10'}">
-                            <span class="text-xs font-black ${idx === 0 ? 'text-sky-200' : 'text-slate-300'}">${item.order}人目${idx === 0 ? '（直前）' : ''}</span>
-                            <span class="font-num text-base font-bold ${item.isGolden ? 'text-amber-300' : 'text-craft-cream'}">
-                                ${item.isGolden ? '👑 ' : ''}${item.seatNum}番席
-                            </span>
-                        </div>
-                    `).join('');
-                } else {
-                    listWrap.classList.add('hidden');
-                    listEl.innerHTML = '';
-                }
-            }
-
-            const modal = document.getElementById('prevHistoryModal');
-            if (modal) modal.classList.remove('hidden');
-        }
-
-        // 前の人の番号確認モーダルを閉じる
-        function closePrevHistoryModal() {
-            const modal = document.getElementById('prevHistoryModal');
-            if (modal) modal.classList.add('hidden');
-        }
-
         // くじ引きを最初からリセット
         function resetContinuousLottery(withToast = false) {
             if (isLotteryAnimating) return;
@@ -2228,14 +2155,6 @@
             if (remNum) remNum.textContent = remain;
             if (totSub) totSub.textContent = `/${total}`;
 
-            const prevBtn = document.getElementById('prevSeatHistoryBtn');
-            if (prevBtn) {
-                const hasPrev = Boolean(getPreviousPersonEntry());
-                prevBtn.className = hasPrev
-                    ? 'h-9 px-1.5 rounded-xl bg-sky-400/20 border border-sky-300/55 text-xs font-black text-sky-200 flex items-center justify-center gap-1 shadow-sm whitespace-nowrap tap-pop'
-                    : 'h-9 px-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-black text-slate-400 flex items-center justify-center gap-1 whitespace-nowrap tap-pop';
-            }
-
             const capsuleView = document.getElementById('lotteryCapsuleView');
             const resultView = document.getElementById('lotteryResultView');
             const capsuleBtn = document.getElementById('lotteryCapsuleBtn');
@@ -2310,7 +2229,7 @@
                 if (ticketStamp) {
                     ticketStamp.textContent = cur.stamp || (cur.isGolden ? 'SSR神席' : '特等席!');
                     ticketStamp.className = cur.isGolden
-                        ? 'lucky-stamp top-9 bg-yellow-300/25 text-yellow-200'
+                        ? 'lucky-stamp top-10 bg-yellow-300/25 text-yellow-200'
                         : 'lucky-stamp top-2.5 bg-amber-400/20 text-amber-200';
                 }
 
